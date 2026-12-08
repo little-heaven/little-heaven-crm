@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Visible keyboard focus everywhere — Handoff §2.4 accessibility direction */
+  :focus-visible {
+    outline: 2px solid theme("colors.blue.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: theme("colors.blue.soft");
+  }
+}
+
+@layer utilities {
+  /* Large touch targets per §2.4 — minimum comfortable hit area */
+  .touch-target {
+    min-height: 44px;
+  }
+}
