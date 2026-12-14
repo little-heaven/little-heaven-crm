@@ -11,7 +11,7 @@ async function signedIn() {
   const fetcher = vi.fn().mockResolvedValue(json(tokens("first")));
   vi.stubGlobal("fetch", fetcher);
   const client = await import("../src/api/client");
-  await client.adminLogin("operator@example.test", "test-password", "123456");
+  await client.adminLogin("operator@example.test", "test-password");
   fetcher.mockReset();
   return { client, fetcher };
 }
@@ -50,7 +50,7 @@ it("does not let an old request clear a newer account's session", async () => {
   const previous = deferred<Response>();
   fetcher.mockImplementation((url: string) => url.endsWith("/admin/token") ? Promise.resolve(json(tokens("second"))) : previous.promise);
   const pending = client.api.listPayments().catch(error => error);
-  await client.adminLogin("another@example.test", "test-password", "123456");
+  await client.adminLogin("another@example.test", "test-password");
   previous.resolve(json({}, 401));
   expect(await pending).toBeInstanceOf(Error);
   expect(sessionStorage.getItem("little-heaven-admin-token")).toBe("access-second");
@@ -77,7 +77,7 @@ it("clears rejected refresh credentials and notifies the app", async () => {
 it("does not display validation inputs or backend tracebacks", async () => {
   const { client, fetcher } = await signedIn();
   fetcher.mockImplementation(() => Promise.resolve(json({ detail: [{ msg: "Invalid code", input: "test-secret-password" }] }, 422)));
-  await expect(client.adminLogin("operator@example.test", "test-secret-password", "123456")).rejects.toThrow(/^Invalid code$/);
+  await expect(client.adminLogin("operator@example.test", "test-secret-password")).rejects.toThrow(/^Invalid code$/);
   fetcher.mockImplementation(() => Promise.resolve(json({ detail: "private-database-traceback" }, 500)));
   await expect(client.api.listPayments()).rejects.toThrow(/^The service is temporarily unavailable/);
 });

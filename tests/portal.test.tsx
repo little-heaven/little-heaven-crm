@@ -20,14 +20,13 @@ beforeEach(() => {
 });
 const portal = (path = "/") => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
-it("requires six authenticator digits and submits with Enter", async () => {
+it("submits username and password with Enter", async () => {
   const user = userEvent.setup(); const onLogin = vi.fn(); vi.mocked(adminLogin).mockResolvedValue();
   render(<ProductionLogin onLogin={onLogin} />);
-  await user.type(screen.getByLabelText("Email"), "operator@example.test");
-  await user.type(screen.getByLabelText("Password"), "test-password");
+  await user.type(screen.getByLabelText("Username"), "operator");
   expect((screen.getByRole("button", { name: "Sign in" }) as HTMLButtonElement).disabled).toBe(true);
-  await user.type(screen.getByLabelText("Authenticator code"), "123456{Enter}");
-  await waitFor(() => expect(adminLogin).toHaveBeenCalledWith("operator@example.test", "test-password", "123456"));
+  await user.type(screen.getByLabelText("Password"), "test-password{Enter}");
+  await waitFor(() => expect(adminLogin).toHaveBeenCalledWith("operator", "test-password"));
   expect(onLogin).toHaveBeenCalledTimes(1);
 });
 

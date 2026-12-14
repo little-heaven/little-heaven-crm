@@ -34,7 +34,7 @@ both `http://localhost:5173` and `http://127.0.0.1:5173`.
 - Production builds default to the same-origin API. Explicit API overrides
   require public HTTPS and `/api/v1`; loopback, private and placeholder URLs fail
   the build. `out/` records the selected public configuration.
-- Hosted sign-in requires email, password and six authenticator digits.
+- Hosted sign-in requires a username and password.
   The backend verifies role and session state. Finance accounts have Payments
   and Analytics navigation; direct operational URLs are also blocked by the
   UI, and every API keeps its server-side role enforcement.
@@ -51,6 +51,6 @@ both `http://localhost:5173` and `http://127.0.0.1:5173`.
   must be restricted to the deployed website/API in Google Cloud before use.
 
 Use [the admin release record](../deployment/ADMIN_RELEASE_2026-11-13.md) for
-tested scope and remaining acceptance. Real hosted Chrome/MFA/navigation/logout
+tested scope and remaining acceptance. Real hosted Chrome/sign-in/navigation/logout
 checks pass; see [hosted staging evidence](../deployment/AWS_HOSTED_STAGING_2026-11-13.md).
 Operator enrollment and signed mobile/provider workflows remain.

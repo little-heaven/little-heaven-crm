@@ -4,14 +4,13 @@ import { adminLogin } from "../api/client";
 export function ProductionLogin({ onLogin }: { onLogin: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mfaCode, setMfaCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const login = async (event: FormEvent) => {
     event.preventDefault();
     if (busy) return;
     setBusy(true); setError(null);
-    try { await adminLogin(email.trim(), password, mfaCode); onLogin(); }
+    try { await adminLogin(email.trim(), password); onLogin(); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Sign-in failed. Please try again."); }
     finally { setBusy(false); }
   };
@@ -23,11 +22,9 @@ export function ProductionLogin({ onLogin }: { onLogin: () => void }) {
       <p className="mt-3 text-ink-soft">Sign in with your operations account.</p>
       {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <form onSubmit={event => void login(event)}><fieldset disabled={busy}>
-        <label className="mt-6 block text-sm font-semibold text-ink">Email<input type="email" required value={email} onChange={event => setEmail(event.target.value)} className={inputClass} autoComplete="username" /></label>
+        <label className="mt-6 block text-sm font-semibold text-ink">Username<input type="text" required value={email} onChange={event => setEmail(event.target.value)} className={inputClass} autoComplete="username" /></label>
         <label className="mt-4 block text-sm font-semibold text-ink">Password<input type="password" required value={password} onChange={event => setPassword(event.target.value)} className={inputClass} autoComplete="current-password" /></label>
-        <label className="mt-4 block text-sm font-semibold text-ink">Authenticator code<input aria-describedby="admin-mfa-help" inputMode="numeric" pattern="[0-9]{6}" required maxLength={6} value={mfaCode} onChange={event => setMfaCode(event.target.value.replace(/\D/g, ""))} className={inputClass} autoComplete="one-time-code" /></label>
-        <p id="admin-mfa-help" className="mt-2 text-xs text-ink-soft">Enter the six-digit code from your authenticator app.</p>
-        <button type="submit" disabled={busy || !email || !password || mfaCode.length !== 6} className="mt-7 w-full rounded-xl bg-blue px-5 py-3 font-semibold text-white disabled:opacity-50">{busy ? "Signing in..." : "Sign in"}</button>
+        <button type="submit" disabled={busy || !email || !password} className="mt-7 w-full rounded-xl bg-blue px-5 py-3 font-semibold text-white disabled:opacity-50">{busy ? "Signing in..." : "Sign in"}</button>
       </fieldset></form>
     </section>
   </main>;

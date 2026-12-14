@@ -95,10 +95,10 @@ export async function developmentLogin(phoneNumber: string) {
     body: new URLSearchParams({ username: phoneNumber, password: "development" }).toString(),
   });
 }
-export async function adminLogin(email: string, password: string, mfaCode?: string) {
+export async function adminLogin(email: string, password: string) {
   await loginRequest("/auth/admin/token", {
     method: "POST", headers: { "Content-Type": "application/json", "X-Device-ID": ADMIN_DEVICE_ID },
-    body: JSON.stringify({ email, password, device_id: ADMIN_DEVICE_ID, ...(mfaCode ? { mfa_code: mfaCode } : {}) }),
+    body: JSON.stringify({ email, password, device_id: ADMIN_DEVICE_ID }),
   });
 }
 
