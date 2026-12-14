@@ -10,11 +10,11 @@ vi.mock("../src/api/client", async importOriginal => ({
   ...await importOriginal<typeof import("../src/api/client")>(),
   adminLogin: vi.fn(), getAdminSession: vi.fn(), hasAuthToken: vi.fn(), logoutAdmin: vi.fn(),
 }));
-vi.mock("../src/pages/Dashboard", () => ({ Dashboard: () => <h1>Care dashboard</h1> }));
-vi.mock("../src/pages/OperationalModule", () => ({ OperationalModule: () => <h1>Finance workspace</h1> }));
+vi.mock("../src/views/Dashboard", () => ({ Dashboard: () => <h1>Care dashboard</h1> }));
+vi.mock("../src/views/OperationalModule", () => ({ OperationalModule: () => <h1>Finance workspace</h1> }));
 const identity = { role: "operations" as const, display_name: "Test operator", environment: "staging", payment_mode: "test" as const };
 beforeEach(() => {
-  vi.stubEnv("PROD", true);
+  
   vi.mocked(hasAuthToken).mockReturnValue(true);
   vi.mocked(getAdminSession).mockResolvedValue(identity);
 });

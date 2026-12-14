@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api/v1";
 const API_REQUEST_TIMEOUT_MS = 15_000;
 const ADMIN_DEVICE_ID = "admin-web";
 export const AUTH_CHANGED_EVENT = "little-heaven-admin-auth-changed";
@@ -89,7 +89,7 @@ async function loginRequest(path: string, init: RequestInit) {
 }
 
 export async function developmentLogin(phoneNumber: string) {
-  if (import.meta.env.PROD) throw new Error("Development login is disabled.");
+  if (process.env.NODE_ENV !== "development") throw new Error("Development login is disabled.");
   await loginRequest("/auth/token", {
     method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Device-ID": ADMIN_DEVICE_ID },
     body: new URLSearchParams({ username: phoneNumber, password: "development" }).toString(),

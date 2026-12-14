@@ -90,7 +90,7 @@ function formatAddress(item: SubscriptionMapItem) {
 function SubscriptionMap({ items, onSelect }: { items: SubscriptionMapItem[]; onSelect: (item: SubscriptionMapItem) => void }) {
   const container = useRef<HTMLDivElement>(null);
   const [mapError, setMapError] = useState("");
-  const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
   useEffect(() => {
     if (!key || !container.current) return;

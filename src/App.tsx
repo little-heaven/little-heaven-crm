@@ -1,19 +1,19 @@
 import { Link, Navigate, Outlet, Route, Routes, useParams } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { Dashboard } from "./pages/Dashboard";
-import { Families } from "./pages/Families";
-import { Babies } from "./pages/Babies";
-import { Bookings } from "./pages/Bookings";
-import { WellbeingQueue } from "./pages/WellbeingQueue";
-import { WellbeingInsights } from "./pages/WellbeingInsights";
-import { Employees } from "./pages/Employees";
-import { Services } from "./pages/Services";
-import { Scheduling, UnassignedSchedule } from "./pages/Scheduling";
-import { CaregiverProfileWithLeave } from "./pages/CaregiverProfileWithLeave";
-import { OperationalModule } from "./pages/OperationalModule";
-import { Subscriptions } from "./pages/Subscriptions";
-import { AccountDeletionRequests } from "./pages/AccountDeletionRequests";
-import { HomeCameras } from "./pages/HomeCameras";
+import { Dashboard } from "./views/Dashboard";
+import { Families } from "./views/Families";
+import { Babies } from "./views/Babies";
+import { Bookings } from "./views/Bookings";
+import { WellbeingQueue } from "./views/WellbeingQueue";
+import { WellbeingInsights } from "./views/WellbeingInsights";
+import { Employees } from "./views/Employees";
+import { Services } from "./views/Services";
+import { Scheduling, UnassignedSchedule } from "./views/Scheduling";
+import { CaregiverProfileWithLeave } from "./views/CaregiverProfileWithLeave";
+import { OperationalModule } from "./views/OperationalModule";
+import { Subscriptions } from "./views/Subscriptions";
+import { AccountDeletionRequests } from "./views/AccountDeletionRequests";
+import { HomeCameras } from "./views/HomeCameras";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AUTH_CHANGED_EVENT, developmentLogin, getAdminSession, hasAuthToken, logoutAdmin, type AdminSession } from "./api/client";
 import { ProductionLogin as SecureProductionLogin } from "./components/ProductionLogin";
@@ -70,7 +70,7 @@ export default function App() {
   };
   if (checking) return <main className="flex min-h-screen items-center justify-center bg-cream" role="status">Verifying your admin session?</main>;
   if (accessError) return <main className="flex min-h-screen items-center justify-center bg-cream p-6"><section className="rounded-2xl bg-white p-8"><p role="alert">{accessError}</p><div className="mt-5 flex gap-4"><button onClick={() => void loadSession()} className="text-blue">Retry</button><button onClick={() => void signOut()} className="text-blue">Sign out</button></div></section></main>;
-  if (!session) return <>{notice && <p role="status" className="bg-amber-50 p-4 text-center text-sm text-amber-900">{notice}</p>}{import.meta.env.PROD ? <SecureProductionLogin onLogin={() => void loadSession()} /> : <DevelopmentLogin onLogin={() => void loadSession()} />}</>;
+  if (!session) return <>{notice && <p role="status" className="bg-amber-50 p-4 text-center text-sm text-amber-900">{notice}</p>}{process.env.NODE_ENV !== "development" ? <SecureProductionLogin onLogin={() => void loadSession()} /> : <DevelopmentLogin onLogin={() => void loadSession()} />}</>;
   const finance = session.role === "finance";
   return <Routes>
     <Route element={<Layout session={session} onLogout={() => void signOut()} />}>

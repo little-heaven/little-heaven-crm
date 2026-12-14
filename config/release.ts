@@ -2,9 +2,9 @@ export function resolveApiBase(value: string | undefined, production: boolean): 
   const base = (value?.trim() || (production ? "/api/v1" : "http://localhost:8000/api/v1")).replace(/\/$/, "");
   if (base === "/api/v1") return base;
   let url: URL;
-  try { url = new URL(base); } catch { throw new Error("VITE_API_BASE_URL must be /api/v1 or an absolute API URL"); }
+  try { url = new URL(base); } catch { throw new Error("NEXT_PUBLIC_API_BASE_URL must be /api/v1 or an absolute API URL"); }
   if (url.pathname !== "/api/v1" || url.search || url.hash || url.username || url.password) {
-    throw new Error("VITE_API_BASE_URL must end with /api/v1 and contain no credentials, query or fragment");
+    throw new Error("NEXT_PUBLIC_API_BASE_URL must end with /api/v1 and contain no credentials, query or fragment");
   }
   if (production) {
     const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");

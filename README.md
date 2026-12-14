@@ -13,7 +13,7 @@ if PowerShell blocks the npm script.
 ```powershell
 npm.cmd ci
 npm.cmd test
-$env:VITE_API_BASE_URL = '/api/v1'
+$env:NEXT_PUBLIC_API_BASE_URL = '/api/v1'
 npm.cmd run build
 npm.cmd run test:browser
 ```
@@ -33,7 +33,7 @@ both `http://localhost:5173` and `http://127.0.0.1:5173`.
 
 - Production builds default to the same-origin API. Explicit API overrides
   require public HTTPS and `/api/v1`; loopback, private and placeholder URLs fail
-  the build. `dist/release-config.json` records the selected public configuration.
+  the build. `out/` records the selected public configuration.
 - Hosted sign-in requires email, password and six authenticator digits.
   The backend verifies role and session state. Finance accounts have Payments
   and Analytics navigation; direct operational URLs are also blocked by the

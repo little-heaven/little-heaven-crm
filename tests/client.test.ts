@@ -5,7 +5,7 @@ const tokens = (suffix: string) => ({ access_token: `access-${suffix}`, refresh_
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const deferred = <T,>() => { let resolve!: (value: T) => void; const promise = new Promise<T>(done => { resolve = done; }); return { promise, resolve }; };
 
-beforeEach(() => { vi.resetModules(); sessionStorage.clear(); vi.stubEnv("PROD", true); vi.stubEnv("VITE_API_BASE_URL", "/api/v1"); });
+beforeEach(() => { vi.resetModules(); sessionStorage.clear(); vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "/api/v1"); });
 
 async function signedIn() {
   const fetcher = vi.fn().mockResolvedValue(json(tokens("first")));
