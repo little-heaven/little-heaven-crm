@@ -25,12 +25,19 @@
       }
     ],
     "allowJs": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",
     "app",
     "src",
+    "lib",
     "config",
     ".next/types/**/*.ts"
   ],

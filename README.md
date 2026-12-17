@@ -54,3 +54,12 @@ Use [the admin release record](../deployment/ADMIN_RELEASE_2026-11-13.md) for
 tested scope and remaining acceptance. Real hosted Chrome/sign-in/navigation/logout
 checks pass; see [hosted staging evidence](../deployment/AWS_HOSTED_STAGING_2026-11-13.md).
 Operator enrollment and signed mobile/provider workflows remain.
+
+## API routes (Next.js)
+
+Route handlers under `app/api/v1` replace the matching FastAPI endpoints and use the
+same PostgreSQL database, `SECRET_KEY` and token format (see `.env.example`).
+Ported so far: admin sign-in (username + password), token refresh, logout, `/admin/session`,
+`summary`, `families`, `babies`, `specialists`, `services` (read) and `operational-records`.
+Every other `/api/v1/*` request is forwarded to the Python API at `BACKEND_URL`
+(`app/api/v1/[...path]/route.ts`) until it is ported.
