@@ -1,36 +1,26 @@
-import { createTokenPair, hashRefreshToken, invalidCredentials, type Role } from "@/lib/server/auth";
-import { transaction } from "@/lib/server/db";
+import { createTokenPair, hashRefreshToken, invalidCredentials } from "@/lib/server/auth";
+import { col } from "@/lib/server/db";
 import { handle, json, readJson, text } from "@/lib/server/http";
 
 export const POST = handle(async (request: Request) => {
   const body = await readJson(request);
   const refresh = text(body, "refresh_token", { min: 1, max: 512, required: true })!;
   const deviceId = text(body, "device_id", { min: 1, max: 255, required: true })!;
-  let failed = false;
-  const result = await transaction(async run => {
-    const session = (await run<{ id: string; user_id: string; device_id: string; device_label: string | null; revoked_at: string | null; expired: boolean }>(
-      `SELECT id, user_id, device_id, device_label, revoked_at, expires_at <= now() AS expired
-         FROM sessions WHERE refresh_token_hash = $1 FOR UPDATE`, [hashRefreshToken(refresh)]))[0];
-    if (!session) { failed = true; return null; }
-    if (session.revoked_at) { // replay of a rotated token: revoke every live session of this user
-      await run("UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL", [session.user_id]);
-      await run("UPDATE push_devices SET is_active = false WHERE user_id = $1", [session.user_id]);
-      failed = true; return null;
-    }
-    const user = (await run<{ id: string; role: Role; is_active: boolean; archived_at: string | null }>(
-      "SELECT id, role::text AS role, is_active, archived_at FROM users WHERE id = $1", [session.user_id]))[0];
-    if (session.device_id !== deviceId || session.expired || !user || !user.is_active || user.archived_at) {
-      await run("UPDATE sessions SET revoked_at = now() WHERE id = $1", [session.id]);
-      await run("UPDATE push_devices SET is_active = false WHERE session_id = $1", [session.id]);
-      failed = true; return null;
-    }
-    await run("UPDATE sessions SET revoked_at = now() WHERE id = $1", [session.id]);
-    const tokens = await createTokenPair(run, user, session.device_id, session.device_label, session.id);
-    const rotated = (await run<{ id: string }>("SELECT id FROM sessions WHERE refresh_token_hash = $1", [hashRefreshToken(tokens.refresh_token)]))[0];
-    await run("UPDATE push_devices SET session_id = $1 WHERE session_id = $2", [rotated.id, session.id]);
-    return tokens;
-  });
-  // Revocations must commit before the error is returned.
-  if (failed || !result) throw invalidCredentials();
-  return json(result);
+  const sessions = await col("sessions");
+  const hash = hashRefreshToken(refresh);
+  const session = await sessions.findOne({ refresh_token_hash: hash });
+  if (!session) throw invalidCredentials();
+  if (session.revoked_at) { // replay of a rotated token: revoke every live session of this user
+    await sessions.updateMany({ user_id: session.user_id, revoked_at: null }, { $set: { revoked_at: new Date() } });
+    throw invalidCredentials();
+  }
+  const user = await (await col("users")).findOne({ _id: session.user_id } as never);
+  if (session.device_id !== deviceId || session.expires_at <= new Date() || !user || !user.is_active || user.archived_at) {
+    await sessions.updateOne({ _id: session._id }, { $set: { revoked_at: new Date() } });
+    throw invalidCredentials();
+  }
+  // Atomic single-use rotation: only one concurrent request can revoke the source session.
+  const claimed = await sessions.findOneAndUpdate({ _id: session._id, revoked_at: null }, { $set: { revoked_at: new Date() } });
+  if (!claimed) throw invalidCredentials();
+  return json(await createTokenPair({ id: user._id as unknown as string, role: user.role }, session.device_id, session.device_label ?? null, session._id as unknown as string));
 });

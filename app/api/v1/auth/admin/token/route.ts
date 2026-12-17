@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { ADMIN_ROLES, createTokenPair, invalidCredentials, safeEqual, type Role } from "@/lib/server/auth";
-import { transaction } from "@/lib/server/db";
+import { ADMIN_ROLES, createTokenPair, invalidCredentials, safeEqual } from "@/lib/server/auth";
+import { col, newId } from "@/lib/server/db";
 import { handle, HttpError, json, readJson, text } from "@/lib/server/http";
 
 // Username + password sign-in (no authenticator code). The username is the
@@ -16,18 +16,15 @@ export const POST = handle(async (request: Request) => {
   const nameOk = safeEqual(username, configured);
   const passwordOk = await bcrypt.compare(password, hash).catch(() => false);
   if (!nameOk || !passwordOk) throw invalidCredentials();
-  const tokens = await transaction(async run => {
-    let user = (await run<{ id: string; role: Role; is_active: boolean; archived_at: string | null }>(
-      "SELECT id, role::text AS role, is_active, archived_at FROM users WHERE email = $1", [configured]))[0];
-    if (!user) {
-      user = (await run<{ id: string; role: Role; is_active: boolean; archived_at: string | null }>(
-        `INSERT INTO users (id, phone_number, email, role, is_active, mfa_enabled, preferred_language)
-         VALUES (gen_random_uuid(), $1, $2, 'SYSTEM_ADMIN', true, true, 'en')
-         RETURNING id, role::text AS role, is_active, archived_at`,
-        [process.env.ADMIN_LOGIN_PHONE ?? "+919000000900", configured]))[0];
-    }
-    if (!user.is_active || user.archived_at || !ADMIN_ROLES.includes(user.role)) throw invalidCredentials();
-    return createTokenPair(run, user, deviceId, "admin-web");
-  });
-  return json(tokens);
+  const users = await col("users");
+  let user = await users.findOne({ email: configured });
+  if (!user) {
+    const now = new Date();
+    const doc = { _id: newId(), phone_number: process.env.ADMIN_LOGIN_PHONE ?? "+919000000900", email: configured, role: "system_admin",
+      is_active: true, mfa_enabled: true, preferred_language: "en", archived_at: null, created_at: now, updated_at: now };
+    await users.insertOne(doc as never);
+    user = doc as never;
+  }
+  if (!user!.is_active || user!.archived_at || !ADMIN_ROLES.includes(user!.role)) throw invalidCredentials();
+  return json(await createTokenPair({ id: user!._id as unknown as string, role: user!.role }, deviceId, "admin-web"));
 });

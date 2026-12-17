@@ -1,16 +1,13 @@
-import { OPS_ROLES, requireRole } from "@/lib/server/auth";
-import { one } from "@/lib/server/db";
-import { handle, json } from "@/lib/server/http";
+import { OPS_ROLES } from "@/lib/server/auth";
+import { col } from "@/lib/server/db";
+import { json } from "@/lib/server/http";
+import { guarded } from "@/lib/server/route";
 
-export const GET = handle(async (request: Request) => {
-  await requireRole(request, OPS_ROLES);
-  const row = await one<Record<string, number>>(`SELECT
-    (SELECT count(*) FROM parents)::int AS total_parents,
-    (SELECT count(*) FROM babies)::int AS total_children,
-    (SELECT count(*) FROM bookings)::int AS total_bookings,
-    (SELECT count(*) FROM staff_profiles sp JOIN users u ON u.id = sp.user_id
-       WHERE u.is_active AND sp.is_verified AND u.role IN ('CAREGIVER','SPECIALIST'))::int AS active_caregivers,
-    (SELECT count(*) FROM bookings WHERE status = 'CONFIRMED')::int AS pending_assignments,
-    (SELECT count(*) FROM services WHERE is_active)::int AS active_services`);
-  return json(row);
+export const GET = guarded(OPS_ROLES, async () => {
+  const count = async (name: string, filter: object = {}) => (await col(name)).countDocuments(filter);
+  const staff = await (await col("staff_profiles")).find({ is_verified: true }, { projection: { user_id: 1 } }).toArray();
+  const caregivers = await (await col("users")).countDocuments({ _id: { $in: staff.map(s => s.user_id) }, is_active: true, role: { $in: ["caregiver", "specialist"] } } as never);
+  const [total_parents, total_children, total_bookings, pending_assignments, active_services] = await Promise.all([
+    count("parents"), count("babies"), count("bookings"), count("bookings", { status: "confirmed" }), count("services", { is_active: true })]);
+  return json({ total_parents, total_children, total_bookings, active_caregivers: caregivers, pending_assignments, active_services });
 });

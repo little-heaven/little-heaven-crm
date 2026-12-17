@@ -1,26 +1,18 @@
-import { OPS_ROLES, requireRole } from "@/lib/server/auth";
-import { query } from "@/lib/server/db";
-import { handle, HttpError, json, readJson, text } from "@/lib/server/http";
+import { OPS_ROLES } from "@/lib/server/auth";
+import { col, out } from "@/lib/server/db";
+import { HttpError, json, readJson, text } from "@/lib/server/http";
 import { requireOperationalModule } from "@/lib/server/modules";
+import { guarded, uuid } from "@/lib/server/route";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-export const PATCH = handle(async (request: Request, { params }: { params: Promise<{ module: string; recordId: string }> }) => {
-  await requireRole(request, OPS_ROLES);
-  const { module, recordId } = await params; requireOperationalModule(module);
-  if (!UUID.test(recordId)) throw new HttpError(422, "Invalid record id");
+export const PATCH = guarded<{ module: string; recordId: string }>(OPS_ROLES, async (_u, request, { module, recordId }) => {
+  requireOperationalModule(module);
+  const id = uuid(recordId, "record id");
   const body = await readJson(request);
-  const fields: [string, string | undefined][] = [
-    ["title", text(body, "title", { min: 2, max: 255 })], ["subtitle", text(body, "subtitle", { max: 500 })],
-    ["status", text(body, "status", { min: 2, max: 120 })], ["owner", text(body, "owner", { max: 255 })],
-    ["date_label", text(body, "date_label", { max: 255 })], ["value", text(body, "value", { max: 255 })],
-  ];
-  const set = fields.filter(([, v]) => v !== undefined);
-  const sql = set.length
-    ? `UPDATE admin_operational_records SET ${set.map(([k], i) => `${k} = $${i + 3}`).join(", ")}, updated_at = now() WHERE id = $1 AND module = $2`
-    : "UPDATE admin_operational_records SET updated_at = updated_at WHERE id = $1 AND module = $2";
-  const rows = await query(`${sql} RETURNING id, module, title, subtitle, status, owner, date_label, value, created_at, updated_at`,
-    [recordId, module, ...set.map(([, v]) => v)]);
-  if (!rows[0]) throw new HttpError(404, "Operational record not found");
-  return json(rows[0]);
+  const set: Record<string, string> = {};
+  for (const [key, min, max] of [["title", 2, 255], ["subtitle", 0, 500], ["status", 2, 120], ["owner", 0, 255], ["date_label", 0, 255], ["value", 0, 255]] as const) {
+    const value = text(body, key, { min, max }); if (value !== undefined) set[key] = value;
+  }
+  const row = await (await col("admin_operational_records")).findOneAndUpdate({ _id: id, module } as never, { $set: { ...set, updated_at: new Date() } }, { returnDocument: "after" });
+  if (!row) throw new HttpError(404, "Operational record not found");
+  return json(out(row));
 });

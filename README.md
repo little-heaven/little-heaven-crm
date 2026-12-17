@@ -55,11 +55,12 @@ tested scope and remaining acceptance. Real hosted Chrome/sign-in/navigation/log
 checks pass; see [hosted staging evidence](../deployment/AWS_HOSTED_STAGING_2026-11-13.md).
 Operator enrollment and signed mobile/provider workflows remain.
 
-## API routes (Next.js)
+## API routes (Next.js + MongoDB)
 
-Route handlers under `app/api/v1` replace the matching FastAPI endpoints and use the
-same PostgreSQL database, `SECRET_KEY` and token format (see `.env.example`).
-Ported so far: admin sign-in (username + password), token refresh, logout, `/admin/session`,
-`summary`, `families`, `babies`, `specialists`, `services` (read) and `operational-records`.
-Every other `/api/v1/*` request is forwarded to the Python API at `BACKEND_URL`
-(`app/api/v1/[...path]/route.ts`) until it is ported.
+Route handlers under `app/api/v1` implement the admin API on MongoDB Atlas (`MONGODB_URI`,
+`MONGODB_DB`; collections mirror the former tables, with string-UUID `_id`s and lowercase enum values).
+Sign-in is username + password (`ADMIN_LOGIN_EMAIL`, `ADMIN_PASSWORD_HASH`); JWT access tokens
+with rotating refresh sessions are stored in the `sessions` collection.
+
+Not ported yet (return 501): employee create/update and document download, refunds and
+settlement import, home cameras, account-deletion review.

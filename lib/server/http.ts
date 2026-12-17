@@ -38,3 +38,28 @@ export function text(body: Record<string, unknown>, key: string, opts: { min?: n
   }
   return value;
 }
+
+export function int(body: Record<string, unknown>, key: string, opts: { min: number; max: number; required?: boolean }): number | undefined {
+  const value = body[key];
+  if (value === undefined || value === null) { if (opts.required) throw new HttpError(422, `${key} is required`); return undefined; }
+  if (typeof value !== "number" || !Number.isInteger(value) || value < opts.min || value > opts.max) throw new HttpError(422, `${key} must be an integer between ${opts.min} and ${opts.max}`);
+  return value;
+}
+export function bool(body: Record<string, unknown>, key: string): boolean | undefined {
+  const value = body[key];
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "boolean") throw new HttpError(422, `${key} must be true or false`);
+  return value;
+}
+export function date(body: Record<string, unknown>, key: string, required = false): Date | undefined {
+  const value = body[key];
+  if (value === undefined || value === null) { if (required) throw new HttpError(422, `${key} is required`); return undefined; }
+  const parsed = typeof value === "string" ? new Date(value) : null;
+  if (!parsed || Number.isNaN(parsed.getTime())) throw new HttpError(422, `${key} must be an ISO date-time`);
+  return parsed;
+}
+export function oneOf<T extends string>(body: Record<string, unknown>, key: string, allowed: readonly T[]): T {
+  const value = body[key];
+  if (typeof value !== "string" || !allowed.includes(value as T)) throw new HttpError(422, `${key} must be one of: ${allowed.join(", ")}`);
+  return value as T;
+}

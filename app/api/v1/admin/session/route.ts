@@ -1,13 +1,13 @@
-import { ADMIN_ROLES, requireRole } from "@/lib/server/auth";
-import { one } from "@/lib/server/db";
-import { handle, json } from "@/lib/server/http";
+import { ADMIN_ROLES } from "@/lib/server/auth";
+import { col } from "@/lib/server/db";
+import { json } from "@/lib/server/http";
+import { guarded } from "@/lib/server/route";
 
-export const GET = handle(async (request: Request) => {
-  const user = await requireRole(request, ADMIN_ROLES);
-  const profile = await one<{ display_name: string }>("SELECT display_name FROM staff_profiles WHERE user_id = $1", [user.id]);
+export const GET = guarded(ADMIN_ROLES, async user => {
+  const profile = await (await col("staff_profiles")).findOne({ user_id: user.id });
   const key = process.env.RAZORPAY_KEY_ID ?? "";
   return json({
-    role: user.role.toLowerCase(),
+    role: user.role,
     display_name: profile?.display_name ?? user.email ?? "Little Heaven Admin",
     environment: process.env.ENVIRONMENT ?? "development",
     payment_mode: key.startsWith("rzp_test_") ? "test" : key.startsWith("rzp_live_") ? "live" : "unconfigured",

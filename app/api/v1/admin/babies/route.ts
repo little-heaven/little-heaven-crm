@@ -1,12 +1,16 @@
-import { OPS_ROLES, requireRole } from "@/lib/server/auth";
-import { query } from "@/lib/server/db";
-import { handle, json } from "@/lib/server/http";
+import { OPS_ROLES } from "@/lib/server/auth";
+import { byId, col } from "@/lib/server/db";
+import { json } from "@/lib/server/http";
+import { guarded } from "@/lib/server/route";
 
-export const GET = handle(async (request: Request) => {
-  await requireRole(request, OPS_ROLES);
-  return json(await query(`
-    SELECT b.id, b.display_name, to_char(b.date_of_birth, 'YYYY-MM-DD') AS date_of_birth, p.id AS parent_id,
-           p.display_name AS parent_name, u.phone_number AS parent_phone, u.email AS parent_email, b.created_at
-      FROM babies b JOIN parents p ON p.id = b.parent_id JOIN users u ON u.id = p.user_id
-     ORDER BY b.created_at DESC`));
+export const GET = guarded(OPS_ROLES, async () => {
+  const babies = await (await col("babies")).find({}).sort({ created_at: -1 }).toArray();
+  const parents = await byId("parents", babies.map(b => b.parent_id));
+  const users = await byId("users", [...parents.values()].map(p => p.user_id));
+  return json(babies.flatMap(b => {
+    const parent = parents.get(b.parent_id); if (!parent) return [];
+    const user = users.get(parent.user_id);
+    return [{ id: b._id, display_name: b.display_name, date_of_birth: b.date_of_birth instanceof Date ? b.date_of_birth.toISOString().slice(0, 10) : b.date_of_birth,
+      parent_id: parent._id, parent_name: parent.display_name, parent_phone: user?.phone_number ?? "", parent_email: user?.email ?? null, created_at: b.created_at }];
+  }));
 });

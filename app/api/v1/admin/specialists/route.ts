@@ -1,12 +1,9 @@
-import { requireRole } from "@/lib/server/auth";
-import { query } from "@/lib/server/db";
-import { handle, json } from "@/lib/server/http";
+import { col } from "@/lib/server/db";
+import { json } from "@/lib/server/http";
+import { guarded } from "@/lib/server/route";
 
-export const GET = handle(async (request: Request) => {
-  await requireRole(request, ["OPERATIONS", "SYSTEM_ADMIN", "WELLBEING_MANAGER"]);
-  return json(await query(`
-    SELECT sp.id, sp.display_name, sp.qualification_category
-      FROM staff_profiles sp JOIN users u ON u.id = sp.user_id
-     WHERE u.role = 'SPECIALIST' AND u.is_active AND u.archived_at IS NULL
-       AND sp.is_verified AND sp.archived_at IS NULL ORDER BY sp.display_name`));
+export const GET = guarded(["operations", "system_admin", "wellbeing_manager"], async () => {
+  const users = await (await col("users")).find({ role: "specialist", is_active: true, archived_at: null }, { projection: { _id: 1 } }).toArray();
+  const rows = await (await col("staff_profiles")).find({ user_id: { $in: users.map(u => u._id) }, is_verified: true, archived_at: null } as never).sort({ display_name: 1 }).toArray();
+  return json(rows.map(r => ({ id: r._id, display_name: r.display_name, qualification_category: r.qualification_category ?? null })));
 });
