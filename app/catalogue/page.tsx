@@ -64,11 +64,14 @@ export default function CataloguePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <PageHeader action={<Link href="/catalogue/new" className="text-[11px] font-bold text-white uppercase tracking-wider bg-[#2B70E4] hover:bg-[#1d5cc7] px-3.5 py-2 rounded-[5px]">+ New plan or service</Link>} />
+      <PageHeader />
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-6">
-        <div className="mb-5">
-          <h1 className="text-2xl font-bold text-gray-900">Plans & Services</h1>
-          <p className="text-sm text-gray-500 mt-0.5">Everything customers can book. Click a card to change its name, price or what is included. Changes appear on the website within a minute.</p>
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <h1 className="text-2xl font-bold text-gray-900">Plans & Services</h1>
+            <p className="text-sm text-gray-500 mt-0.5">Everything customers can book. Click a card to change its name, price or what is included. Changes appear on the website within a minute.</p>
+          </div>
+          <Link href="/catalogue/new" className="text-xs font-bold text-white uppercase tracking-wider bg-[#2B70E4] hover:bg-[#1d5cc7] px-4 py-2.5 rounded-lg whitespace-nowrap">+ New plan or service</Link>
         </div>
 
         {error && (
