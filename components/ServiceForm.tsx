@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import PageHeader from "./PageHeader";
 import { inputCls } from "./ui";
 import type { Service } from "@/lib/catalogue";
+import { readiness } from "@/lib/readiness";
 
 const AUDIENCES: [string, string][] = [["baby", "Baby Care"], ["mom", "Mom Care"], ["baby-and-mom", "Baby & Mom Care"]];
 const KINDS: [string, string][] = [["package", "Care package"], ["service", "Service / add-on"], ["expert", "Expert"], ["soon", "Coming soon"]];
@@ -34,12 +35,17 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
     plans: (existing?.plans ?? []).map((p) => ({ label: p.label, amount: String(p.amount) })),
     included: (existing?.included ?? []).join("\n"), excluded: (existing?.excluded ?? []).join("\n"),
     metaTitle: existing?.metaTitle ?? "", metaDescription: existing?.metaDescription ?? "",
+    about: (existing?.about as string) ?? "", how: ((existing?.how as string[]) ?? []).join("\n"), safetyNote: (existing?.safetyNote as string) ?? "",
+    faqs: ((existing?.faqs as { q?: string; a?: string }[] | string[][]) ?? []).map((x) => (Array.isArray(x) ? `${x[0]} | ${x[1]}` : `${x.q} | ${x.a}`)).join("\n"),
   });
   const defs = useFieldDefs("plan");
   const [custom, setCustom] = useState<FieldValues>((existing?.custom as FieldValues) || {});
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const set = (k: string, v: unknown) => setF((p) => ({ ...p, [k]: v }));
   const hasPlans = f.plans.length > 0;
+  const lns = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
+  const amount = hasPlans ? Number(f.plans[0].amount) : Number(f.priceAmount);
+  const ready = readiness({ kind: f.kind, title: f.title, short: f.short, about: f.about, audiences: f.audiences, included: lns(f.included), excluded: lns(f.excluded), how: lns(f.how), priceAmount: amount > 0 ? amount : undefined, plans: f.plans.filter((p) => p.label && Number(p.amount) > 0), priceUnit: f.priceUnit, duration: f.duration, booking: f.booking, faqs: lns(f.faqs), metaTitle: f.metaTitle, metaDescription: f.metaDescription });
   const lineCount = (t: string) => t.split("\n").filter((x) => x.trim()).length;
 
   // What customers will see, worked out from the fields as you type.
@@ -89,6 +95,13 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
                 </div>
               </div>
               <div><Label>One-line description</Label><textarea className={inputCls} rows={2} value={f.short} onChange={(e) => set("short", e.target.value)} required /></div>
+            </Card>
+
+            <Card title="Explain it" hint="This is what a parent reads before they book. Write it plainly: what it is, who it is for, what happens.">
+              <div><Label>Full explanation</Label><textarea className={inputCls} rows={5} value={f.about} onChange={(e) => set("about", e.target.value)} placeholder="Baby massage is a gentle, guided session at home. A trained practitioner shows you simple strokes suited to your baby's age…" /><p className="text-[11px] text-gray-400 mt-1">{f.about.trim().length} characters. At least 80 needed to go live.</p></div>
+              <div><Label>How it works (one step per line)</Label><textarea className={`${inputCls} text-[13px] leading-6`} rows={4} value={f.how} onChange={(e) => set("how", e.target.value)} placeholder={"Tell us your needs on WhatsApp\nWe confirm the time and the person\nThe visit happens at your home"} /></div>
+              <div><Label>FAQs (one per line: Question | Answer)</Label><textarea className={`${inputCls} text-[13px] leading-6`} rows={4} value={f.faqs} onChange={(e) => set("faqs", e.target.value)} placeholder="When can we start? | Once your doctor says it is fine, usually after the first few weeks." /></div>
+              <div><Label>Safety note (optional)</Label><input className={inputCls} value={f.safetyNote} onChange={(e) => set("safetyNote", e.target.value)} placeholder="e.g. Check with your paediatrician first." /></div>
             </Card>
 
             <Card title="What is included" hint="One item per line. These are the tick marks customers see.">
@@ -162,6 +175,15 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
               <div><Label>Note under the price</Label><input className={inputCls} value={f.priceNote} onChange={(e) => set("priceNote", e.target.value)} placeholder="Optional" /></div>
             </Card>
 
+            <section className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+              <div className="flex items-center justify-between mb-2"><h2 className="text-sm font-bold text-gray-900">Ready to go live?</h2><span className={`text-[11px] font-bold px-2 py-0.5 rounded ${ready.ready ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{ready.ready ? "Ready" : `${ready.missing.length} to fix`}</span></div>
+              <ul className="space-y-1">
+                {ready.must.map((c) => <li key={c.label} title={c.help} className={`text-xs flex gap-2 ${c.ok ? "text-gray-400" : "text-gray-800 font-semibold"}`}><span>{c.ok ? "✓" : "○"}</span>{c.label}</li>)}
+              </ul>
+              {!ready.ready && <p className="text-[11px] text-gray-500 mt-2">You can save now. It stays switched off on the website until these are done.</p>}
+              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mt-3 mb-1">Nice to have</p>
+              <ul className="space-y-1">{ready.tips.map((c) => <li key={c.label} title={c.help} className={`text-xs flex gap-2 ${c.ok ? "text-gray-400" : "text-gray-600"}`}><span>{c.ok ? "✓" : "○"}</span>{c.label}</li>)}</ul>
+            </section>
             {err && <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2">{err}</p>}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 space-y-2">
               <button disabled={busy} className="w-full text-sm font-bold text-white bg-[#2B70E4] hover:bg-[#1d5cc7] py-2.5 rounded-lg disabled:opacity-60">{busy ? "Saving…" : existing ? "Save changes" : "Create"}</button>

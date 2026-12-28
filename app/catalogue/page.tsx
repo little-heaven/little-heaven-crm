@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
 import type { Service } from "@/lib/catalogue";
 
@@ -13,8 +14,11 @@ const KINDS: [Service["kind"], string, string][] = [
 const GROUPS: [string, string][] = [["all", "All"], ["baby", "Baby Care"], ["mom", "Mom Care"], ["baby-and-mom", "Baby & Mom Care"]];
 const GROUP_LABEL: Record<string, string> = { baby: "Baby", mom: "Mom", "baby-and-mom": "Baby & Mom" };
 
+import { readiness } from "@/lib/readiness";
+
 function Card({ s, onToggle }: { s: Service; onToggle: (s: Service) => void }) {
   const off = s.enabled === false;
+  const r = readiness(s as never);
   return (
     <div className={`relative group bg-white rounded-xl border shadow-sm hover:shadow-md transition flex flex-col ${off ? "border-dashed border-gray-300 bg-gray-50" : "border-gray-200 hover:border-blue-300"}`}>
     <Link href={`/catalogue/${s.slug}`} className={`p-4 pb-3 flex flex-col gap-3 flex-1 ${off ? "opacity-60" : ""}`}>
@@ -44,14 +48,15 @@ function Card({ s, onToggle }: { s: Service; onToggle: (s: Service) => void }) {
       </div>
     </Link>
     <div className="border-t border-gray-100 px-4 py-2 flex items-center justify-between">
-      <span className={`text-[11px] font-semibold ${off ? "text-gray-400" : "text-green-700"}`}>{off ? "Disabled · hidden on website" : "Enabled · live on website"}</span>
-      <button onClick={() => onToggle(s)} className={`text-[11px] font-bold px-2.5 py-1 rounded-md border ${off ? "border-blue-300 text-blue-700 hover:bg-blue-50" : "border-gray-300 text-gray-600 hover:bg-gray-100"}`}>{off ? "Enable" : "Disable"}</button>
+      <span className={`text-[11px] font-semibold ${off ? "text-gray-400" : "text-green-700"}`}>{off ? (r.ready ? "Disabled · hidden on website" : `Not ready · ${r.missing.length} to fix`) : "Enabled · live on website"}</span>
+      <button onClick={() => onToggle(s)} title={off && !r.ready ? `Missing: ${r.missing.map((m) => m.label).join(", ")}` : undefined} className={`text-[11px] font-bold px-2.5 py-1 rounded-md border ${off && !r.ready ? "border-amber-300 text-amber-700 hover:bg-amber-50" : off ? "border-blue-300 text-blue-700 hover:bg-blue-50" : "border-gray-300 text-gray-600 hover:bg-gray-100"}`}>{off ? (r.ready ? "Enable" : "Complete details") : "Disable"}</button>
     </div>
     </div>
   );
 }
 
 export default function CataloguePage() {
+  const router = useRouter();
   const [items, setItems] = useState<Service[] | null>(null);
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
@@ -69,9 +74,13 @@ export default function CataloguePage() {
 
   const toggle = async (s: Service) => {
     const enabled = s.enabled === false;
+    if (enabled) {
+      const r = readiness(s as never);
+      if (!r.ready) { setError(`“${s.title}” cannot go live yet. Add: ${r.missing.map((m) => m.label).join(", ")}.`); router.push(`/catalogue/${s.slug}`); return; }
+    }
     setItems((cur) => (cur || []).map((x) => (x.slug === s.slug ? { ...x, enabled } : x)));
     const r = await fetch(`/api/catalogue/services/${s.slug}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }) });
-    if (!r.ok) { setError("Could not change that plan. Try again."); load(); }
+    if (!r.ok) { setError((await r.json().catch(() => ({}))).error || "Could not change that plan. Try again."); load(); }
   };
 
   const shown = useMemo(() => (items || []).filter((s) => (group === "all" || s.audiences.includes(group)) && s.title.toLowerCase().includes(q.toLowerCase())), [items, group, q]);

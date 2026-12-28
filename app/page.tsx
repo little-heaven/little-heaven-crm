@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { StatCard, STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
-import { STATUSES, BLR_AREAS, type Lead } from "@/lib/leads";
+import { STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
+import { STATUSES, BLR_AREAS, GROUPS, TYPES, groupOf, typeOf, hasAddons, type Lead } from "@/lib/leads";
 import CustomFieldInputs, { ManageFields, useFieldDefs } from "@/components/CustomFields";
 import type { FieldDef, FieldValues } from "@/lib/fieldTypes";
 
@@ -110,7 +110,6 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
         <div className="flex flex-wrap items-center gap-2 mt-4">
           <a href={wa} target="_blank" rel="noopener noreferrer" className="text-xs bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700">WhatsApp</a>
           <a href={`tel:+91${l.phone}`} className="text-xs bg-[#2B70E4] text-white px-4 py-2 rounded-lg font-bold hover:bg-[#1d5cc7]">Call {l.phone}</a>
-          <button onClick={async () => { if (confirm(`Delete ${l.name}?`)) { await fetch(`/api/leads/${l.id}`, { method: "DELETE" }); onBack(); onChange(); } }} className="text-xs text-red-600 px-3 py-2 rounded-lg font-bold hover:bg-red-50 ml-auto">Delete lead</button>
         </div>
       </section>
 
@@ -196,6 +195,8 @@ export default function LeadsPage() {
   const defs = useFieldDefs("lead");
   const [cf, setCf] = useState<Record<string, string>>({});
   const [sel, setSel] = useState<string | null>(null);
+  const [grp, setGrp] = useState("all");
+  const [typ, setTyp] = useState("all");
 
   const load = async () => { const r = await fetch("/api/leads"); const d = await r.json().catch(() => ({})); if (r.ok) { setLeads(d.leads); setError(""); } else setError(d.error || "Could not load leads"); setLoading(false); };
   useEffect(() => { load(); }, []);
@@ -210,12 +211,10 @@ export default function LeadsPage() {
   const inMonth = useMemo(() => leads.filter((l) => month === "all" || key(new Date(l.createdAt)) === (month === "this" ? thisKey : month === "last" ? lastKey : month)), [leads, month, thisKey, lastKey]);
   const monthCount = (k: string) => leads.filter((l) => key(new Date(l.createdAt)) === k).length;
 
-  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && Object.entries(cf).every(([k, v]) => !v || (l.custom as FieldValues | undefined)?.[k] === v) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city} ${l.area || ""}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status, cf]);
+  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && (grp === "all" || groupOf(l) === grp) && (typ === "all" || (typ === "With add-ons" ? hasAddons(l) : typeOf(l) === typ)) && Object.entries(cf).every(([k, v]) => !v || (l.custom as FieldValues | undefined)?.[k] === v) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city} ${l.area || ""}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status, cf, grp, typ]);
+  const grpCount = (g: string) => inMonth.filter((l) => (status === "all" || l.status === status) && (g === "all" || groupOf(l) === g)).length;
   useEffect(() => { if (!sel && shown.length && typeof window !== "undefined" && window.innerWidth >= 1024) setSel(shown[0].id); }, [shown, sel]);
   const selected = shown.find((l) => l.id === sel) || null;
-  const today = new Date().toDateString();
-  const count = (st: string) => inMonth.filter((l) => l.status === st).length;
-  const periodLabel = month === "all" ? "all time" : month === "this" ? label(thisKey) : month === "last" ? label(lastKey) : label(month);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -223,16 +222,10 @@ export default function LeadsPage() {
       <PageHeader action={<button onClick={() => setAdding(true)} className="text-[11px] font-bold text-white uppercase tracking-wider bg-[#2B70E4] hover:bg-[#1d5cc7] px-3.5 py-2 rounded-[5px]">+ New Lead</button>} />
       <main className="flex-1 max-w-[1600px] mx-auto w-full px-4 md:px-6 py-6">
         <div className="flex items-center justify-between mb-6">
-          <div><h1 className="text-2xl font-bold text-gray-900">Leads</h1><p className="text-sm text-gray-500 mt-0.5">Enquiries from the website booking form, and leads you add yourself</p></div>
+          <div><h1 className="text-2xl font-bold text-gray-900">Leads</h1><p className="text-sm text-gray-500 mt-0.5">Every enquiry and the client's full details. Numbers and filters are in Reports</p></div>
           <button onClick={load} className="text-xs font-bold text-gray-600 border border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-100">↻ Refresh</button>
         </div>
         {error && <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-5 text-sm text-red-700"><b className="text-red-800">Leads could not be loaded.</b> {error}</div>}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <StatCard label="Total leads" value={inMonth.length} sub={periodLabel} color="text-blue-600" />
-          <StatCard label="Today" value={leads.filter((l) => new Date(l.createdAt).toDateString() === today).length} sub="new enquiries today" color="text-indigo-600" />
-          <StatCard label="New" value={count("new")} sub={`not contacted · ${periodLabel}`} color="text-orange-500" />
-          <StatCard label="Booked" value={count("booked")} sub={`converted · ${periodLabel}`} color="text-emerald-600" />
-        </div>
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 mb-4 flex flex-wrap gap-3 items-center">
           <div className="flex gap-1 bg-gray-100 p-1 rounded-lg flex-wrap">
             {([["all", "All time", leads.length], ["this", `This month`, monthCount(thisKey)], ["last", `Last month`, monthCount(lastKey)]] as [string, string, number][]).map(([v, l, n]) => (
@@ -262,7 +255,19 @@ export default function LeadsPage() {
           : (
             <div className="grid lg:grid-cols-[380px_minmax(0,1fr)] gap-4 items-start">
               <div className={`bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden lg:sticky lg:top-[72px] ${selected ? "hidden lg:block" : ""}`}>
-                <p className="px-4 py-2.5 text-xs font-bold text-gray-500 uppercase tracking-wide border-b border-gray-200 bg-gray-50">{shown.length} lead{shown.length > 1 ? "s" : ""}</p>
+                <div className="px-3 pt-3 pb-2 border-b border-gray-200 bg-gray-50 space-y-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {([["all", "All"], ...GROUPS.map((g) => [g, g])] as [string, string][]).map(([v, l]) => (
+                      <button key={v} onClick={() => setGrp(v)} className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${grp === v ? "bg-[#142D52] text-white border-[#142D52]" : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"}`}>{l} <span className={grp === v ? "text-blue-200" : "text-gray-400"}>{grpCount(v)}</span></button>
+                    ))}
+                  </div>
+                  <Select value={typ} onChange={(e) => setTyp(e.target.value)}>
+                    <option value="all">All types</option>
+                    {TYPES.map((t) => <option key={t} value={t}>{t === "Package" ? "Care packages" : t}</option>)}
+                    <option value="With add-ons">Has add-ons</option>
+                  </Select>
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">{shown.length} lead{shown.length === 1 ? "" : "s"}</p>
+                </div>
                 <div className="lg:max-h-[calc(100vh-150px)] overflow-y-auto">
                   {shown.map((l) => <ListItem key={l.id} l={l} active={l.id === sel} onPick={() => setSel(l.id)} />)}
                 </div>

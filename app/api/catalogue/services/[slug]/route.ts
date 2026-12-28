@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCatalogue, saveCatalogue, normalizeService } from "@/lib/catalogue";
+import { getCatalogue, saveCatalogue, normalizeService, readiness } from "@/lib/catalogue";
 import { getFields, cleanValues } from "@/lib/fields";
 
 type Ctx = { params: Promise<{ slug: string }> };
@@ -19,7 +19,7 @@ export async function PUT(req: Request, { params }: Ctx) {
   }
   c.services[i] = service;
   await saveCatalogue(c);
-  return NextResponse.json({ service });
+  return NextResponse.json({ service, missing: readiness(service).missing.map((m) => m.label), switchedOff: body.enabled !== false && service.enabled === false });
 }
 
 // Turn a plan on or off for the website without touching anything else.
@@ -30,6 +30,10 @@ export async function PATCH(req: Request, { params }: Ctx) {
   const c = await getCatalogue();
   const s = c.services.find((x) => x.slug === slug);
   if (!s) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (enabled) {
+    const r = readiness(s);
+    if (!r.ready) return NextResponse.json({ error: `Add these details before enabling “${s.title}”: ${r.missing.map((m) => m.label).join(", ")}.`, missing: r.missing.map((m) => m.label) }, { status: 422 });
+  }
   s.enabled = enabled;
   await saveCatalogue(c);
   return NextResponse.json({ service: s });

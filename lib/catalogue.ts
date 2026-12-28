@@ -1,5 +1,6 @@
 import seed from "@/seed/services.json";
 import { store } from "./store";
+import { readiness } from "./readiness";
 
 export type Plan = { label: string; price: string; amount: number };
 export type Service = {
@@ -22,6 +23,7 @@ export async function getCatalogue(): Promise<Catalogue> {
 }
 export const saveCatalogue = (c: Catalogue) => store.put("catalogue", c as never);
 
+export { readiness };
 export const slugify = (t: string) => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const lines = (v: unknown) => (Array.isArray(v) ? v : String(v ?? "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
 const num = (v: unknown) => { const n = Number(String(v ?? "").replace(/[^\d.]/g, "")); return Number.isFinite(n) && n > 0 ? Math.round(n) : undefined; };
@@ -65,11 +67,17 @@ export function normalizeService(input: Record<string, unknown>, existing?: Serv
     price: amount ? `${priceFrom ? "From " : ""}${inr(amount)}` : isSoon ? "Coming soon" : "Pricing on enquiry",
   };
   if (!out.short) return { error: "Add a one-line description" };
-  if (!existing) { // sensible defaults so a new page renders fully
-    out.how ??= ["Tell us your needs on a quick call or WhatsApp", "We confirm the time and the specialist or caregiver", "The care starts, with a care coordinator a message away"];
-    out.sources ??= []; out.faqs ??= []; out.compare ??= [];
-    out.safetyNote ??= "";
+  // Longer explanation, steps and FAQs. Only replaced when the form sends them, so older records keep what they have.
+  if (input.about !== undefined) out.about = String(input.about ?? "").trim() || undefined;
+  if (input.how !== undefined) out.how = lines(input.how);
+  if (input.safetyNote !== undefined) out.safetyNote = String(input.safetyNote ?? "").trim();
+  if (input.faqs !== undefined) {
+    out.faqs = lines(input.faqs).map((l) => { const [q, ...a] = l.split("|"); return { q: q.trim(), a: a.join("|").trim() }; }).filter((f) => f.q && f.a);
   }
+  if (!existing) { out.sources ??= []; out.faqs ??= []; out.compare ??= []; out.safetyNote ??= ""; }
+  // A plan that is not complete cannot go live. A new one is saved switched off; an already-live one is left as it is.
+  const ready = readiness(out as never);
+  if (!ready.ready && out.enabled && !(existing && existing.enabled !== false)) out.enabled = false;
   for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
   return { service: out };
 }

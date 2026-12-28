@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCatalogue, saveCatalogue, normalizeService } from "@/lib/catalogue";
+import { getCatalogue, saveCatalogue, normalizeService, readiness } from "@/lib/catalogue";
 import { getFields, cleanValues } from "@/lib/fields";
 
 export async function POST(req: Request) {
@@ -13,5 +13,5 @@ export async function POST(req: Request) {
   if (c.services.some((s) => s.slug === service.slug)) return NextResponse.json({ error: "A plan or service with this name already exists" }, { status: 409 });
   c.services.push(service);
   await saveCatalogue(c);
-  return NextResponse.json({ service }, { status: 201 });
+  return NextResponse.json({ service, missing: readiness(service).missing.map((m) => m.label), switchedOff: service.enabled === false }, { status: 201 });
 }

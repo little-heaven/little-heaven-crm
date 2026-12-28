@@ -21,8 +21,3 @@ export async function PATCH(req: Request, { params }: Ctx) {
   await store.put("leads", lead as never);
   return NextResponse.json({ lead });
 }
-
-export async function DELETE(_: Request, { params }: Ctx) {
-  await store.remove("leads", (await params).id);
-  return NextResponse.json({ ok: true });
-}

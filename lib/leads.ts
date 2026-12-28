@@ -1,5 +1,17 @@
 // Areas shown in the Add lead dropdown (same list as the website). "Other" lets you type any other area.
 export const BLR_AREAS = ["Indiranagar", "Koramangala", "HSR Layout", "Whitefield", "Jayanagar", "JP Nagar", "Marathahalli", "Bellandur", "Sarjapur Road", "Hebbal", "Yelahanka", "Electronic City"];
+// What the enquiry is about, worked out from the booking form: the care group, and the kind of plan.
+export const GROUPS = ["Baby Care", "Mom Care", "Baby & Mom Care"] as const;
+export const TYPES = ["Package", "Services & add-ons", "Custom plan", "General enquiry"] as const;
+export const groupOf = (l: { mode?: string }) => (GROUPS as readonly string[]).includes(l.mode || "") ? (l.mode as string) : "Not chosen";
+export const typeOf = (l: { plan?: string; mode?: string }) => {
+  const p = l.plan || "";
+  if (p === "Custom plan" || l.mode === "Custom plan") return "Custom plan";
+  if (p === "No package") return "Services & add-ons";
+  if (!p || (GROUPS as readonly string[]).includes(p) || /general enquiry/i.test(p)) return "General enquiry";
+  return "Package";
+};
+export const hasAddons = (l: { need?: string }) => /Add-ons:/i.test(l.need || "");
 export const STATUSES = ["new", "contacted", "qualified", "booked", "lost"] as const;
 export type Status = (typeof STATUSES)[number];
 

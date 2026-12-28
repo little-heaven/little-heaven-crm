@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 const TABS = [
   { href: "/", label: "Leads", exact: true },
-  { href: "/catalogue", label: "Plans & Services", exact: false },
+  { href: "/lost", label: "Lost leads", exact: false },
 ];
-const TOOLS = [{ href: "/traffic", label: "Traffic", text: "Website visits and sources" }];
+const TOOLS = [{ href: "/catalogue", label: "Plans & Services", text: "Prices, what is included, enable or disable" }, { href: "/reports", label: "Reports", text: "Lead numbers, filters and export" }, { href: "/traffic", label: "Traffic", text: "Website visits and sources" }];
 
 export default function PageHeader({ action }: { action?: React.ReactNode }) {
   const pathname = usePathname();
@@ -30,9 +30,7 @@ export default function PageHeader({ action }: { action?: React.ReactNode }) {
       <div className="max-w-[1600px] mx-auto px-6 flex items-center h-14 gap-6">
         <Link href="/" className="flex items-center gap-3 flex-shrink-0">
           <span className="text-white text-sm font-extrabold tracking-[0.18em]">LITTLE HEAVEN</span>
-          <span className="text-slate-500 text-xs font-bold uppercase tracking-widest hidden md:block">CRM</span>
         </Link>
-        <div className="w-px h-5 bg-slate-800 hidden md:block" />
         <nav className="flex items-center flex-1 overflow-x-auto">
           {TABS.map((t) => (
             <Link
