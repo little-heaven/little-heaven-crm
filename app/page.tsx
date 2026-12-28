@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { StatCard, STATUS_STYLE, inputCls, Field } from "@/components/ui";
+import { StatCard, STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
 import { STATUSES, type Lead } from "@/lib/leads";
 import CustomFieldInputs, { useFieldDefs } from "@/components/CustomFields";
 import type { FieldDef, FieldValues } from "@/lib/fields";
@@ -42,59 +42,84 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
   );
 }
 
+const DOT: Record<string, string> = { new: "bg-blue-500", contacted: "bg-amber-500", qualified: "bg-indigo-500", booked: "bg-emerald-500", lost: "bg-gray-400" };
+const prettyDate = (d: string) => { const t = new Date(`${d}T00:00:00`); return isNaN(t.getTime()) ? d : t.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
+
+function Info({ label, children }: { label: string; children: React.ReactNode }) {
+  return <div><dt className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">{label}</dt><dd className="text-sm text-gray-900 mt-0.5">{children}</dd></div>;
+}
+
 function Row({ l, defs, onChange }: { l: Lead; defs: FieldDef[]; onChange: () => void }) {
   const [open, setOpen] = useState(false);
+  const [note, setNote] = useState("");
   const [cv, setCv] = useState<FieldValues>((l.custom as FieldValues) || {});
   const [cvErr, setCvErr] = useState("");
-  const [note, setNote] = useState("");
   const patch = async (body: object) => { await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); onChange(); };
   const first = l.name.split(" ")[0];
   const wa = `https://wa.me/91${l.phone}?text=${encodeURIComponent(`Hi ${first}, this is Little Heaven. Thanks for your enquiry${l.plan ? ` about ${l.plan}` : ""}. How can we help?`)}`;
+  // "Add-ons: A, B, C" from the booking form is shown as chips.
+  const addons = l.need.startsWith("Add-ons:") ? l.need.slice(8).split(",").map((x) => x.trim()).filter(Boolean) : null;
   return (
     <>
-      <tr className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer" onClick={() => setOpen(!open)}>
-        <td className="px-4 py-3"><p className="text-sm font-semibold text-gray-900">{l.name}</p><p className="text-xs text-gray-400">{l.city || "—"}</p></td>
+      <tr className={`border-b border-gray-100 cursor-pointer ${open ? "bg-slate-50" : "hover:bg-gray-50"}`} onClick={() => setOpen(!open)}>
+        <td className="px-4 py-3"><div className="flex items-center gap-3"><span className={`w-2 h-2 rounded-full flex-none ${DOT[l.status]}`} /><div><p className="text-sm font-semibold text-gray-900">{l.name}</p><p className="text-xs text-gray-400">{l.city || "—"}</p></div></div></td>
         <td className="px-4 py-3 text-sm text-gray-700 whitespace-nowrap">{l.phone}</td>
         <td className="px-4 py-3 text-sm text-gray-700">{l.plan || "—"}</td>
         <td className="px-4 py-3 text-xs text-gray-500">{l.source}</td>
         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-          <select value={l.status} onChange={(e) => patch({ status: e.target.value })} className={`text-xs font-bold uppercase rounded-full border px-2.5 py-1 ${STATUS_STYLE[l.status]}`}>
+          <Select value={l.status} onChange={(e) => patch({ status: e.target.value })} className={`!text-xs !font-bold uppercase !rounded-full ${STATUS_STYLE[l.status]}`}>
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
+          </Select>
         </td>
         <td className="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">{fmt(l.createdAt)}</td>
         <td className="px-4 py-3 text-gray-400 text-xs">{open ? "▲" : "▼"}</td>
       </tr>
       {open && (
-        <tr className="bg-blue-50 border-b border-blue-100">
-          <td colSpan={7} className="px-4 py-4">
-            <div className="grid md:grid-cols-2 gap-4 text-sm">
-              <div className="space-y-1.5">
-                <p><span className="font-semibold text-gray-600">Needs:</span> {l.need || "—"}</p>
-                {l.mode && <p><span className="font-semibold text-gray-600">Booking type:</span> {l.mode}</p>}
-                {l.startDate && <p><span className="font-semibold text-gray-600">Start date:</span> {l.startDate}</p>}
+        <tr className="bg-slate-50 border-b border-gray-200">
+          <td colSpan={7} className="px-4 py-5">
+            <div className="grid lg:grid-cols-5 gap-4">
+              <div className="lg:col-span-3 space-y-4">
+                <section className="bg-white rounded-xl border border-gray-200 p-4">
+                  <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Enquiry</h3>
+                  <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3">
+                    <Info label="Plan">{l.plan || "—"}</Info>
+                    {l.mode && <Info label="Care group">{l.mode}</Info>}
+                    {l.startDate && <Info label="Wants to start">{prettyDate(l.startDate)}</Info>}
+                    <Info label="Source">{l.source}</Info>
+                    <Info label="Received">{fmt(l.createdAt)}</Info>
+                  </dl>
+                  {l.need && (
+                    <div className="mt-4 pt-3 border-t border-gray-100">
+                      <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">{addons ? `Add-ons (${addons.length})` : "What they need"}</p>
+                      {addons ? <div className="flex flex-wrap gap-1.5">{addons.map((a) => <span key={a} className="text-xs font-medium bg-blue-50 text-blue-800 rounded-full px-2.5 py-1">{a}</span>)}</div> : <p className="text-sm text-gray-800 whitespace-pre-line">{l.need}</p>}
+                    </div>
+                  )}
+                </section>
                 {defs.length > 0 && (
-                  <div className="bg-white rounded-lg border border-blue-100 p-3 mt-2">
-                    <p className="font-semibold text-gray-600 mb-2">Details</p>
+                  <section className="bg-white rounded-xl border border-gray-200 p-4">
+                    <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Details</h3>
                     <CustomFieldInputs defs={defs} values={cv} onChange={setCv} />
                     {cvErr && <p className="text-xs text-red-600 mt-2">{cvErr}</p>}
-                    <button onClick={async () => { setCvErr(""); const r = await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ custom: cv }) }); if (r.ok) onChange(); else setCvErr((await r.json().catch(() => ({}))).error || "Could not save"); }} className="mt-3 text-xs font-bold text-white bg-[#2B70E4] px-3 py-1.5 rounded-lg">Save details</button>
-                  </div>
+                    <button onClick={async () => { setCvErr(""); const r = await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ custom: cv }) }); if (r.ok) onChange(); else setCvErr((await r.json().catch(() => ({}))).error || "Could not save"); }} className="mt-3 text-xs font-bold text-white bg-[#2B70E4] hover:bg-[#1d5cc7] px-3.5 py-2 rounded-lg">Save details</button>
+                  </section>
                 )}
-                <div className="flex gap-2 pt-2">
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-xs bg-green-600 text-white px-3 py-1 rounded-lg font-semibold hover:bg-green-700">💬 WhatsApp</a>
-                  <a href={`tel:+91${l.phone}`} className="text-xs bg-blue-600 text-white px-3 py-1 rounded-lg font-semibold hover:bg-blue-700">📞 Call</a>
-                  <button onClick={async () => { if (confirm(`Delete ${l.name}?`)) { await fetch(`/api/leads/${l.id}`, { method: "DELETE" }); onChange(); } }} className="text-xs border border-red-200 text-red-600 px-3 py-1 rounded-lg font-semibold hover:bg-red-50">Delete</button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-xs bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700">WhatsApp</a>
+                  <a href={`tel:+91${l.phone}`} className="text-xs bg-[#2B70E4] text-white px-4 py-2 rounded-lg font-bold hover:bg-[#1d5cc7]">Call {l.phone}</a>
+                  <button onClick={async () => { if (confirm(`Delete ${l.name}?`)) { await fetch(`/api/leads/${l.id}`, { method: "DELETE" }); onChange(); } }} className="text-xs text-red-600 px-3 py-2 rounded-lg font-bold hover:bg-red-50 ml-auto">Delete lead</button>
                 </div>
               </div>
-              <div>
-                <p className="font-semibold text-gray-600 mb-1">Notes</p>
-                <ul className="space-y-1 mb-2">{l.notes.map((n) => <li key={n.at} className="text-xs text-gray-700 bg-white rounded-lg border border-blue-100 px-3 py-1.5"><span className="text-gray-400">{fmt(n.at)} · </span>{n.text}</li>)}</ul>
+              <section className="lg:col-span-2 bg-white rounded-xl border border-gray-200 p-4 flex flex-col">
+                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Notes {l.notes.length > 0 && <span className="text-gray-300">· {l.notes.length}</span>}</h3>
+                <ul className="space-y-2 mb-3 flex-1">
+                  {l.notes.length === 0 && <li className="text-xs text-gray-400">No notes yet. Add what you discussed.</li>}
+                  {l.notes.map((n) => <li key={n.at} className="text-sm text-gray-800 bg-gray-50 rounded-lg px-3 py-2"><span className="block text-[11px] text-gray-400 mb-0.5">{fmt(n.at)}</span>{n.text}</li>)}
+                </ul>
                 <form onSubmit={async (e) => { e.preventDefault(); if (note.trim()) { await patch({ note }); setNote(""); } }} className="flex gap-2">
                   <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note…" className={inputCls} />
-                  <button className="text-xs font-bold text-white bg-[#2B70E4] px-3 rounded-lg">Add</button>
+                  <button className="text-xs font-bold text-white bg-[#2B70E4] hover:bg-[#1d5cc7] px-4 rounded-lg">Add</button>
                 </form>
-              </div>
+              </section>
             </div>
           </td>
         </tr>
@@ -155,21 +180,21 @@ export default function LeadsPage() {
             ))}
           </div>
           {olderKeys.length > 0 && (
-            <select value={olderKeys.includes(month) ? month : ""} onChange={(e) => e.target.value && setMonth(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+            <Select value={olderKeys.includes(month) ? month : ""} onChange={(e) => e.target.value && setMonth(e.target.value)}>
               <option value="">Earlier months…</option>
               {olderKeys.map((k) => <option key={k} value={k}>{label(k)} ({monthCount(k)})</option>)}
-            </select>
+            </Select>
           )}
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, phone, plan…" className={`${inputCls} flex-1 min-w-[200px] !w-auto`} />
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+          <Select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="all">All statuses</option>
             {STATUSES.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
-          </select>
+          </Select>
           {defs.filter((d) => d.type === "dropdown").map((d) => (
-            <select key={d.key} value={cf[d.key] || ""} onChange={(e) => setCf({ ...cf, [d.key]: e.target.value })} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+            <Select key={d.key} value={cf[d.key] || ""} onChange={(e) => setCf({ ...cf, [d.key]: e.target.value })}>
               <option value="">{d.label}: all</option>
               {d.options?.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
+            </Select>
           ))}
         </div>
         {loading ? <div className="bg-white rounded-xl border border-gray-200 p-16 text-center text-sm text-gray-500">Loading…</div>

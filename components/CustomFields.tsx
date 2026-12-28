@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { inputCls } from "./ui";
+import { inputCls, Select } from "./ui";
 import type { FieldDef, FieldEntity, FieldValue, FieldValues } from "@/lib/fields";
 
 // Load the field definitions for leads or plans.
@@ -37,10 +37,10 @@ export default function CustomFieldInputs({ defs, values, onChange }: { defs: Fi
             <Lbl d={d} />
             {d.type === "longtext" ? <textarea className={inputCls} rows={3} value={String(v ?? "")} onChange={(e) => set(d.key, e.target.value)} />
             : d.type === "dropdown" ? (
-              <select className={inputCls} value={String(v ?? "")} onChange={(e) => set(d.key, e.target.value)}>
+              <Select className="w-full" value={String(v ?? "")} onChange={(e) => set(d.key, e.target.value)}>
                 <option value="">Select…</option>
                 {d.options?.map((o) => <option key={o} value={o}>{o}</option>)}
-              </select>
+              </Select>
             ) : d.type === "multiselect" ? (
               <div className="flex flex-wrap gap-1.5">
                 {d.options?.map((o) => {

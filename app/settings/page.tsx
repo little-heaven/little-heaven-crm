@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { inputCls } from "@/components/ui";
+import { inputCls, Select } from "@/components/ui";
 import { FIELD_TYPES, type FieldDef, type FieldEntity } from "@/lib/fields";
 
 type Draft = { key?: string; label: string; entity: FieldEntity; type: string; options: string; required: boolean };
@@ -95,7 +95,7 @@ export default function SettingsPage() {
             <h2 className="text-lg font-bold text-gray-900">{draft.key ? "Edit field" : `New ${draft.entity === "lead" ? "lead" : "plan"} field`}</h2>
             <label className="block"><span className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-1">Field name</span><input className={inputCls} value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} placeholder="Baby's age" required autoFocus /></label>
             <label className="block"><span className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-1">Type</span>
-              <select className={inputCls} value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>{FIELD_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+              <Select className="w-full" value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>{FIELD_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>
             </label>
             {(draft.type === "dropdown" || draft.type === "multiselect") && (
               <label className="block"><span className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-1">Options</span>
