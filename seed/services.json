@@ -78,7 +78,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 399,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Baby massage is a gentle, hands-on session at home where a trained practitioner shows you simple strokes suited to your baby's age. It is as much for you as for your baby: you learn how long to massage, when to skip a day, and how to keep it up on your own. Each session is about 30 minutes, and we check with you first that your baby is well."
     },
     {
       "slug": "baby-hydrotherapy",
@@ -162,7 +163,8 @@
       ],
       "duration": "30 min slot",
       "priceAmount": 1499,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Baby hydrotherapy is a calm, guided warm-water session that we set up in your own home, so your baby never has to leave the house. A trained practitioner leads gentle movement and massage in the water, which many families find relaxing and good before sleep. We check that your baby is well beforehand, keep the water clean and comfortable, and share simple after-session tips."
     },
     {
       "slug": "postnatal-massage",
@@ -239,7 +241,8 @@
       ],
       "duration": "60 min",
       "priceAmount": 849,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Postnatal massage is a hands-on session at home that helps ease tension and supports your recovery after delivery. A trained therapist paces the techniques to how you are healing and gives advice on rest, posture and positioning. Please get your doctor's clearance first, especially after a caesarean or any complication. Sessions last about 60 minutes and can be added to a care package."
     },
     {
       "slug": "breastfeeding",
@@ -316,7 +319,8 @@
       ],
       "duration": "45 min",
       "priceAmount": 1299,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "Breastfeeding support is one-to-one help with the things that are hardest at the start: latch, positioning, milk supply and painful feeding. We assess how feeding is going, give practical guidance on nipple care and, if needed, on pumping and bottles, and leave you with written tips and a follow-up. It is available at home or online, and it is support, not medical treatment."
     },
     {
       "slug": "postnatal-emotional",
@@ -391,7 +395,8 @@
       ],
       "duration": "45-60 min",
       "priceAmount": 1099,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "Postnatal emotional wellbeing support is a confidential, unhurried place to talk about the feelings that come with new parenthood, such as tiredness, worry, low mood or simply feeling overwhelmed. The service is being confirmed before launch, and it supports you alongside your doctor. It is not emergency care: if you feel unsafe, call 112, or Tele-MANAS on 14416."
     },
     {
       "slug": "parent-baby-workshops",
@@ -466,7 +471,8 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "about": "Parent and baby workshops are planned as small, hands-on sessions led by experts on the questions parents ask most, such as newborn care, baby first aid, feeding and play. Parents attend with their baby, questions are welcome, and you take home notes. This service is coming soon, so message us and we will tell you when the first sessions open."
     },
     {
       "slug": "milestones",
@@ -541,7 +547,8 @@
       "duration": "Custom duration",
       "priceAmount": 3299,
       "priceUnit": "per event",
-      "priceNote": "Basic setup price"
+      "priceNote": "Basic setup price",
+      "about": "Milestone celebrations help you plan and host the small moments that matter, like a first month, six months or a first birthday, without the stress. We help with the plan, simple venue and decor ideas, and introductions to trusted vendors such as caterers and photographers. You stay in charge of the guest list and the budget, and we do not pay vendors on your behalf."
     },
     {
       "slug": "essentials",
@@ -608,7 +615,8 @@
           "littleHeaven": true,
           "clinic": false
         }
-      ]
+      ],
+      "about": "Mom and Baby Essentials is a planned range of carefully selected, trusted products for mothers and babies, with clear information on what each product is for. It is coming soon and no products are on sale yet. Message us and we will let you know when it launches."
     },
     {
       "slug": "newborn-infant-care",
@@ -718,7 +726,8 @@
       ],
       "priceAmount": 549,
       "priceUnit": "per visit",
-      "priceFrom": true
+      "priceFrom": true,
+      "about": "Newborn and Infant Care is hourly care at home from a trained, verified caregiver, booked in blocks of 2, 4 or 8 hours. The caregiver helps with feeding and burping, nappy changes, bathing, massage, skin care, sleep routines and gentle sensory activities, so you can rest or catch up. Several add-ons, like baby massage, are already included. For overnight care, ask about a custom plan or Night Nanny Support."
     },
     {
       "slug": "toddler-childcare",
@@ -822,7 +831,8 @@
       ],
       "priceAmount": 1399,
       "priceUnit": "per day",
-      "priceFrom": true
+      "priceFrom": true,
+      "about": "Toddler and Childcare is full-day care at home with one dedicated caregiver, for children from one to five years. The day follows a steady routine with meals, naps, supervised play, sensory and creative activities, and speech and communication play. You choose 8, 10 or 24 hours. It is care and play, not tuition, and the caregiver does not provide school transport."
     },
     {
       "slug": "postnatal-mother-care",
@@ -931,7 +941,8 @@
       "priceAmount": 949,
       "priceUnit": "per session",
       "priceNote": "60-90 min per session. Prices for 15 and 30 sessions are package totals.",
-      "priceFrom": true
+      "priceFrom": true,
+      "about": "Postnatal Mother Care is a recovery package built around you. It brings together postnatal massage, gentle yoga and fitness, breastfeeding support, nutrition guidance, relaxation, mood and stress support, and help with your bath. You can start with a single session or choose 15 or 30 sessions. It supports your recovery alongside your doctor and does not replace medical care."
     },
     {
       "slug": "baby-and-mom-care",
@@ -1037,7 +1048,8 @@
       "priceAmount": 14499,
       "priceUnit": "for 15 days",
       "priceNote": "Package totals. Pricing assumes a 2-hour daily visit.",
-      "priceFrom": true
+      "priceFrom": true,
+      "about": "Baby and Mom Care looks after you both together for the first weeks at home, over 15 or 30 days. It covers newborn and infant care, baby massage and bathing, feeding and hygiene help, postnatal massage for you, recovery support and breastfeeding support. It suits families who want one plan for the early weeks instead of booking each service separately."
     },
     {
       "slug": "personalised-mother-baby-care",
@@ -1130,7 +1142,8 @@
       "priceAmount": 1099,
       "priceUnit": "per 2-hour visit",
       "priceNote": "Built around your family. Quote shared on enquiry.",
-      "priceFrom": true
+      "priceFrom": true,
+      "about": "Personalised Mother and Baby Care is a plan built around your family. You choose the services you need, from baby massage and bathing to postnatal recovery, feeding support, nutrition and expert consultations, and we set flexible hours, from 2-hour visits. A dedicated care coordinator manages the plan with you, so it can change as your needs change."
     },
     {
       "slug": "baby-bathing-hygiene",
@@ -1197,7 +1210,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 399,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Baby bathing and hygiene is a short visit where a trained caregiver gives your baby a gentle, age-suited bath and looks after everyday hygiene, including cord, skin and nappy-area care. They dress your baby and tidy up afterwards, and share simple tips you can reuse between visits. It is a good fit if bath time makes you nervous in the early weeks."
     },
     {
       "slug": "baby-massage-bathing-combo",
@@ -1263,7 +1277,8 @@
       ],
       "duration": "60 min",
       "priceAmount": 749,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "The massage and bathing combo does both in one visit: a gentle massage with strokes suited to your baby's age, followed straight away by a warm bath, then dressing and skin care. It runs for about an hour, and you get notes so you can repeat it at home. We skip the massage if your baby is unwell, feverish or has a skin infection, unless your doctor agrees."
     },
     {
       "slug": "hourly-babysitting",
@@ -1331,7 +1346,8 @@
       ],
       "duration": "60 min",
       "priceAmount": 279,
-      "priceUnit": "per hour"
+      "priceUnit": "per hour",
+      "about": "Hourly babysitting gives you a trained, verified caregiver for exactly the hours you need, whether you are working, resting or out. The caregiver handles feeding, nappy changes, settling and age-suitable play, and leaves a short handover note. You pay by the hour, so it suits short, one-off needs as well as regular cover."
     },
     {
       "slug": "sensory-development-activities",
@@ -1399,7 +1415,8 @@
       ],
       "duration": "45 min",
       "priceAmount": 599,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Sensory development activities are play sessions with textures, sounds, colours and movement chosen for your baby's age. A trained caregiver leads the session, shows you simple activities you can repeat at home, and shares gentle notes on what your baby enjoys. It is play, not therapy: if you have a concern about development, please speak to your paediatrician."
     },
     {
       "slug": "night-nanny-support",
@@ -1466,7 +1483,8 @@
       ],
       "duration": "8-10 hr, as agreed",
       "priceAmount": 1599,
-      "priceUnit": "per night"
+      "priceUnit": "per night",
+      "about": "Night nanny support gives you a full night of sleep while a trained caregiver looks after your baby at home. They handle night feeds, burping, nappy changes and settling back to sleep, and leave a morning handover note so you know how the night went. Nights run about 8 to 10 hours, as agreed with you. It can be booked alongside a day package."
     },
     {
       "slug": "postnatal-yoga-fitness",
@@ -1537,7 +1555,8 @@
       ],
       "duration": "60 min",
       "priceAmount": 999,
-      "priceUnit": "per session"
+      "priceUnit": "per session",
+      "about": "Postnatal yoga and fitness is a one-hour session at home to help you rebuild strength gently after birth. It is planned around how you delivered and how you feel, with breathing, posture, core-safe movement and light strength work, and a short routine to repeat on your own. Please wait for your doctor's clearance before anything high-intensity."
     },
     {
       "slug": "postpartum-physiotherapy",
@@ -1604,7 +1623,8 @@
       ],
       "duration": "45 min",
       "priceAmount": 999,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "Postpartum physiotherapy is a 45-minute consultation with a physiotherapist who assesses your recovery and guides you on pelvic floor, back and core strength. They help with pain or posture problems after birth and give you a home exercise plan. It supports your recovery alongside your doctor and does not replace medical care."
     },
     {
       "slug": "mother-baby-massage-combo",
@@ -1673,7 +1693,8 @@
       ],
       "duration": "90 min",
       "priceAmount": 1099,
-      "priceUnit": "per visit"
+      "priceUnit": "per visit",
+      "about": "The mother and baby massage combo covers both of you in one home visit of about 90 minutes: a postnatal massage for you and a gentle massage for your baby, with guidance so you can repeat the strokes yourself. It saves booking two separate visits. We do not massage either of you when you are unwell, and after a caesarean we need your doctor's clearance first."
     },
     {
       "slug": "additional-caregiver-hours",
@@ -1740,7 +1761,8 @@
       ],
       "duration": "60 min",
       "priceAmount": 249,
-      "priceUnit": "per hour"
+      "priceUnit": "per hour",
+      "about": "Additional caregiver hours add extra help on top of any care package, whenever your plan does not stretch far enough. A verified, trained caregiver covers the extra hours with baby care and support for you, ideally the same person who is already caring for you. Tell us how many hours you need and we add them to your plan. Overnight hours can be arranged through a custom plan."
     },
     {
       "slug": "maternal-nutrition",
@@ -1814,7 +1836,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "Maternal nutrition consultation is a one-to-one session with a nutrition expert, online or at home, focused on your recovery and breastfeeding. You get diet guidance that fits your own meals, written meal ideas and a follow-up. It works alongside your doctor's advice and does not replace it, and it does not cover prescribed medicines or supplements."
     },
     {
       "slug": "paediatrician",
@@ -1880,7 +1903,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "A paediatrician consultation lets you talk through your baby's health, growth, feeding, sleep and development with a doctor, in a 30-minute session. You come away with advice on what is normal and what to watch for. It is not emergency care: in an emergency call 112."
     },
     {
       "slug": "gynaecologist",
@@ -1946,7 +1970,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 999,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "A gynaecologist consultation is a 30-minute conversation about your recovery and health after birth. You can ask about healing, what is normal, and when to visit a clinic in person. It is not emergency care: in an emergency call 112."
     },
     {
       "slug": "lactation-consultant",
@@ -2012,7 +2037,8 @@
       ],
       "duration": "45 min",
       "priceAmount": 1299,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "A lactation consultant consultation is a 45-minute, one-to-one session on latch, positioning, milk supply, painful feeding and pumping. It is a good next step if everyday feeding support has not been enough or you want an expert's view. It is not emergency care: in an emergency call 112."
     },
     {
       "slug": "nutritionist",
@@ -2080,7 +2106,8 @@
       ],
       "duration": "30 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "A nutritionist consultation is a 30-minute session on diet for mom's recovery and breastfeeding, and on baby's feeding stage, including starting solids. You get practical advice and written meal ideas. It is guidance that works alongside your doctor, not emergency care or a prescription."
     },
     {
       "slug": "physiotherapist",
@@ -2145,7 +2172,8 @@
       ],
       "duration": "45 min",
       "priceAmount": 899,
-      "priceUnit": "per consultation"
+      "priceUnit": "per consultation",
+      "about": "A physiotherapist consultation is a 45-minute session on pain, posture and strength after birth. The physiotherapist assesses how you are moving, looks at your core and posture, and gives you a simple exercise plan to follow at home. It is not emergency care: in an emergency call 112."
     },
     {
       "slug": "nanny-care",
