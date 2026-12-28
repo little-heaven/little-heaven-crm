@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { inputCls, Select } from "@/components/ui";
-import { FIELD_TYPES, type FieldDef, type FieldEntity } from "@/lib/fields";
+import { FIELD_TYPES, type FieldDef, type FieldEntity } from "@/lib/fieldTypes";
 
 type Draft = { key?: string; label: string; entity: FieldEntity; type: string; options: string; required: boolean };
 const blank = (entity: FieldEntity): Draft => ({ label: "", entity, type: "text", options: "", required: false });

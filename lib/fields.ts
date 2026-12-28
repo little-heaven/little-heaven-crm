@@ -1,15 +1,8 @@
 import { store } from "./store";
 
-// Custom fields you define in Settings, for leads and for plans/services.
-export const FIELD_TYPES = [
-  ["text", "Text"], ["longtext", "Long text"], ["number", "Number"], ["date", "Date"],
-  ["dropdown", "Dropdown (one choice)"], ["multiselect", "Multi-select (several choices)"], ["checkbox", "Checkbox (yes / no)"],
-] as const;
-export type FieldType = (typeof FIELD_TYPES)[number][0];
-export type FieldEntity = "lead" | "plan";
-export type FieldDef = { key: string; label: string; entity: FieldEntity; type: FieldType; options?: string[]; required?: boolean };
-export type FieldValue = string | number | boolean | string[];
-export type FieldValues = Record<string, FieldValue>;
+export { FIELD_TYPES } from "./fieldTypes";
+export type { FieldType, FieldEntity, FieldDef, FieldValue, FieldValues } from "./fieldTypes";
+import { FIELD_TYPES, type FieldType, type FieldEntity, type FieldDef, type FieldValue, type FieldValues } from "./fieldTypes";
 
 const TYPES = FIELD_TYPES.map((t) => t[0]) as string[];
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);

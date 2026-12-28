@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import CustomFieldInputs, { useFieldDefs } from "./CustomFields";
-import type { FieldValues } from "@/lib/fields";
+import type { FieldValues } from "@/lib/fieldTypes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import PageHeader from "./PageHeader";

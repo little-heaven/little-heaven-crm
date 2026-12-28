@@ -4,7 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import { StatCard, STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
 import { STATUSES, type Lead } from "@/lib/leads";
 import CustomFieldInputs, { useFieldDefs } from "@/components/CustomFields";
-import type { FieldDef, FieldValues } from "@/lib/fields";
+import type { FieldDef, FieldValues } from "@/lib/fieldTypes";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { inputCls, Select } from "./ui";
-import type { FieldDef, FieldEntity, FieldValue, FieldValues } from "@/lib/fields";
+import type { FieldDef, FieldEntity, FieldValue, FieldValues } from "@/lib/fieldTypes";
 
 // Load the field definitions for leads or plans.
 export function useFieldDefs(entity: FieldEntity) {
