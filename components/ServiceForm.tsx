@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import CustomFieldInputs, { useFieldDefs } from "./CustomFields";
+import CustomFieldInputs, { ManageFields, useFieldDefs } from "./CustomFields";
 import type { FieldValues } from "@/lib/fieldTypes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -104,11 +104,10 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
               </div>
             </Card>
 
-            {defs.length > 0 && (
-              <Card title="Extra details" hint="Your own fields, set up under Custom fields. Not shown on the website.">
-                <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
-              </Card>
-            )}
+            <Card title="Extra details" hint="Your own fields for internal use. Not shown on the website.">
+              <div className="flex justify-end -mt-1 mb-2"><ManageFields entity="plan" label={defs.length ? "Manage fields" : "+ Add a field"} /></div>
+              <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
+            </Card>
 
             <details className="bg-white rounded-xl border border-gray-200 shadow-sm group">
               <summary className="px-5 py-4 cursor-pointer list-none flex items-center justify-between">

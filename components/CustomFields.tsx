@@ -1,15 +1,30 @@
 "use client";
 import { useEffect, useState } from "react";
 import { inputCls, Select } from "./ui";
+import FieldManager from "./FieldManager";
 import type { FieldDef, FieldEntity, FieldValue, FieldValues } from "@/lib/fieldTypes";
 
 // Load the field definitions for leads or plans.
 export function useFieldDefs(entity: FieldEntity) {
   const [defs, setDefs] = useState<FieldDef[]>([]);
   useEffect(() => {
-    fetch("/api/fields").then((r) => r.json()).then((d) => setDefs((d.fields || []).filter((f: FieldDef) => f.entity === entity))).catch(() => {});
+    const load = () => fetch("/api/fields").then((r) => r.json()).then((d) => setDefs((d.fields || []).filter((f: FieldDef) => f.entity === entity))).catch(() => {});
+    load();
+    window.addEventListener("lh-fields-changed", load);
+    return () => window.removeEventListener("lh-fields-changed", load);
   }, [entity]);
   return defs;
+}
+
+// Small "Manage fields" link that opens the editor in a popup, so there is no separate settings page.
+export function ManageFields({ entity, label = "Manage fields" }: { entity: FieldEntity; label?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="text-xs font-bold text-[#2B70E4] hover:underline">{label}</button>
+      {open && <FieldManager entity={entity} onClose={() => setOpen(false)} />}
+    </>
+  );
 }
 
 export function showValue(d: FieldDef, v: FieldValue | undefined): string {

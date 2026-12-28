@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { StatCard, STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
 import { STATUSES, type Lead } from "@/lib/leads";
-import CustomFieldInputs, { useFieldDefs } from "@/components/CustomFields";
+import CustomFieldInputs, { ManageFields, useFieldDefs } from "@/components/CustomFields";
 import type { FieldDef, FieldValues } from "@/lib/fieldTypes";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -31,6 +31,7 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
           <Field label="Plan"><input className={inputCls} value={f.plan} onChange={(e) => setF({ ...f, plan: e.target.value })} /></Field>
         </div>
         <Field label="What they need"><textarea className={inputCls} rows={3} value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} /></Field>
+        <div className="flex items-center justify-between"><span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Extra details</span><ManageFields entity="lead" label={defs.length ? "Manage fields" : "+ Add a field"} /></div>
         <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
         {err && <p className="text-sm text-red-600">{err}</p>}
         <div className="flex justify-end gap-2">
@@ -97,7 +98,7 @@ function Row({ l, defs, onChange }: { l: Lead; defs: FieldDef[]; onChange: () =>
                 </section>
                 {defs.length > 0 && (
                   <section className="bg-white rounded-xl border border-gray-200 p-4">
-                    <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Details</h3>
+                    <div className="flex items-center justify-between mb-3"><h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide">Details</h3><ManageFields entity="lead" /></div>
                     <CustomFieldInputs defs={defs} values={cv} onChange={setCv} />
                     {cvErr && <p className="text-xs text-red-600 mt-2">{cvErr}</p>}
                     <button onClick={async () => { setCvErr(""); const r = await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ custom: cv }) }); if (r.ok) onChange(); else setCvErr((await r.json().catch(() => ({}))).error || "Could not save"); }} className="mt-3 text-xs font-bold text-white bg-[#2B70E4] hover:bg-[#1d5cc7] px-3.5 py-2 rounded-lg">Save details</button>
