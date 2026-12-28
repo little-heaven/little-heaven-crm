@@ -2146,6 +2146,1258 @@
       "duration": "45 min",
       "priceAmount": 899,
       "priceUnit": "per consultation"
+    },
+    {
+      "slug": "nanny-care",
+      "title": "Nanny care",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby",
+        "baby-and-mom"
+      ],
+      "photo": "nanny-care",
+      "short": "Trained, verified nannies for newborns and infants, by day or round the clock, with a 4-day trial before you choose a package.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Background- and ID-verified nanny, trained in newborn care, hygiene and safety",
+        "Feeding support, burping, diapering, and baby laundry and sterilising",
+        "Bathing, baby massage and a sleep routine",
+        "Night feeds and settling (24-hr plan)",
+        "Package 2 and 3 add postnatal massage and recovery support",
+        "Quick replacement if the match isn't right"
+      ],
+      "excluded": [
+        "Nursing or medical procedures (such as wound dressing, injections or drips). Ask us for a nurse referral.",
+        "Giving medicines unless written instructions from your doctor are shared and agreed first",
+        "Household work beyond baby's needs, such as cooking for the family or deep cleaning",
+        "Care for other children unless agreed in advance"
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified nanny to your family",
+        "Start a 4-day trial (Day or 24-hr)",
+        "Choose a package and a schedule that suits you"
+      ],
+      "safetyNote": "Nannies support everyday baby care. They are not medical staff. Share your baby's health needs and any doctor's instructions on day one.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        },
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do nannies give medical care?",
+          "a": "No. Nannies help with everyday baby care. Medical procedures need a trained nurse or doctor, and we can point you to one."
+        },
+        {
+          "q": "What does the trial cost?",
+          "a": "Day Nanny is ₹3,499 and 24-hr Nanny is ₹4,999. Both are valid for 4 days. Packages are quoted after the trial."
+        },
+        {
+          "q": "Is a night nanny the same as a 24-hr nanny?",
+          "a": "Yes. The 24-hr plan covers night feeds and settling, and the day plan covers daytime care of up to 8 to 10 hours."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "baby-sleep-consult",
+      "title": "Baby sleep consultation",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-sleep-consult",
+      "short": "One-to-one guidance on your baby's sleep, from newborn patterns to night wakings, with a written plan to follow.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "A video consultation to review sleep patterns and the daily routine",
+        "An explanation of newborn sleep needs and cycles",
+        "A written plan with practical steps",
+        "Information to take away, and an optional follow-up"
+      ],
+      "excluded": [
+        "Cry-it-out or other sleep training methods. This is our policy and is not offered.",
+        "Diagnosis of breathing problems during sleep or any medical condition. Please see your doctor.",
+        "Overnight care. Book nanny care for that."
+      ],
+      "how": [
+        "Share your baby's age, routine and concerns in a short form",
+        "Video consultation (about one hour)",
+        "Receive your written plan",
+        "Optional follow-up"
+      ],
+      "safetyNote": "Always place your baby on their back, on a firm, flat surface with no soft bedding, to sleep.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is a sleep consultation medical advice?",
+          "a": "No. It gives sleep guidance and routine help. For health concerns, see your doctor."
+        },
+        {
+          "q": "What age is it for?",
+          "a": "Newborns and infants. Ask us about the right plan for your baby's age."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "cognitive-play",
+      "title": "Play & early learning",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "cognitive-play",
+      "short": "Sensory and cognitive play that builds curiosity, focus, problem-solving and the first steps in learning.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Age-appropriate sessions led by a trained facilitator",
+        "Sensory play with touch, sound, sight and movement",
+        "Songs, rhymes, stories and simple problem-solving games",
+        "Parent and child play together, with ideas to take home",
+        "A referral to a suitable learning programme when you want one"
+      ],
+      "excluded": [
+        "Developmental assessment or diagnosis. See the speech and paediatric services.",
+        "Formal tuition or school curriculum teaching",
+        "Full-day childcare or drop-off",
+        "Screen-based activities. WHO advises no screen time for under-1s."
+      ],
+      "how": [
+        "Choose a session or series for your child's age",
+        "Attend with your child",
+        "Take home simple ideas to keep play going"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        },
+        {
+          "title": "Head Start: Playful learning environments for infants and toddlers",
+          "url": "https://headstart.gov/publication/playful-fun-learning-environments-infants-toddlers"
+        },
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        },
+        {
+          "title": "OECD: Quality early childhood education",
+          "url": "https://www.oecd.org/en/publications/quality-early-childhood-education_cd5ca149-en/full-report/component-2.html"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I need to attend with my child?",
+          "a": "Yes, for the younger age groups. Parents take part alongside the child."
+        },
+        {
+          "q": "Is this tuition?",
+          "a": "No. It is play-led learning. Tuition is a separate class that we can connect you with."
+        },
+        {
+          "q": "Will this test my child's development?",
+          "a": "No. It supports play. If you have a concern about development or learning, speak to your paediatrician first."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "Birth to 2 years"
+    },
+    {
+      "slug": "speech-communication",
+      "title": "Speech & communication activities",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "speech-communication",
+      "short": "Fun, play-led activities that encourage first words, listening and confident communication.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Songs, stories and conversation routines",
+        "Simple home practice that parents can do during everyday moments",
+        "Listening and turn-taking games",
+        "Guidance on when to see a speech-language therapist"
+      ],
+      "excluded": [
+        "Speech therapy or clinical treatment for a speech or language disorder. A speech-language therapist provides that.",
+        "Hearing tests. If you're worried about hearing, see an audiologist."
+      ],
+      "how": [
+        "Tell us your child's stage and interests",
+        "Join a session or a home activity plan",
+        "Review progress together, and refer to therapy if needed"
+      ],
+      "safetyNote": "Where there is a real concern about speech or language delay, see a clinician early. Some therapists start from about 18 to 24 months when a delay shows.",
+      "sources": [
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        },
+        {
+          "title": "CDC: Developmental milestones",
+          "url": "https://www.cdc.gov/ncbddd/actearly/milestones/"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this the same as speech therapy?",
+          "a": "No. This is play-led support. Speech therapy is clinical, and we will refer you when it's needed."
+        },
+        {
+          "q": "When should I worry about speech?",
+          "a": "If your child isn't using words or shows little communication, speak to your paediatrician. Early help makes a difference."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "toddler-programmes",
+      "title": "Toddler programmes",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "toddler-programmes",
+      "short": "Small-group programmes where toddlers explore, make friends and build everyday routines.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Small groups led by trained facilitators",
+        "Circle time with songs, movement, stories and art",
+        "Early social skills such as sharing, waiting and taking turns",
+        "Parent participation for younger toddlers"
+      ],
+      "excluded": [
+        "Drop-off childcare or full-day creche",
+        "Formal school lessons or academic tuition",
+        "Pick-up and transport"
+      ],
+      "how": [
+        "Choose the programme for your toddler's age",
+        "Try a session",
+        "Join the group for the programme period"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "Head Start: Playful learning environments for infants and toddlers",
+          "url": "https://headstart.gov/publication/playful-fun-learning-environments-infants-toddlers"
+        },
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this a childcare service?",
+          "a": "No. It is a short group programme with a facilitator. For childcare, see nanny care."
+        },
+        {
+          "q": "Do I need to stay?",
+          "a": "For the youngest toddlers, yes. Older toddlers may join with the facilitator's support."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "2 to 3 years"
+    },
+    {
+      "slug": "school-readiness",
+      "title": "School-readiness experiences",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "school-readiness",
+      "short": "Gentle preparation for school: routines, early literacy and numeracy through play, and social confidence.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Early literacy and numeracy through play, such as letters, counting and patterns",
+        "Routines: sitting, listening and following simple instructions",
+        "Social and emotional readiness: sharing, and separating from a parent for short periods",
+        "Take-home activities for parents"
+      ],
+      "excluded": [
+        "Formal tuition or exam preparation",
+        "Admission tests or any guarantee of school admission",
+        "School fees or school selection support"
+      ],
+      "how": [
+        "A short conversation with parents about readiness",
+        "Play-based sessions over a set period",
+        "A progress update and a practice plan for home"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "OECD: Quality early childhood education",
+          "url": "https://www.oecd.org/en/publications/quality-early-childhood-education_cd5ca149-en/full-report/component-2.html"
+        },
+        {
+          "title": "Head Start: Playful learning environments for infants and toddlers",
+          "url": "https://headstart.gov/publication/playful-fun-learning-environments-infants-toddlers"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does this prepare my child for a specific school?",
+          "a": "No. It builds general readiness. Each school has its own admission process."
+        },
+        {
+          "q": "What age should I start?",
+          "a": "Most families start in the year before school. Talk to us and we'll suggest what fits your child."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "3 to 5 years"
+    },
+    {
+      "slug": "sports",
+      "title": "Sports & physical abilities",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "sports",
+      "short": "Movement, coordination, discipline and teamwork, starting with introductory sessions and the right coach.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Introductory trial sessions",
+        "Matching to a sport and a coach suited to your child's age",
+        "Basic movement, coordination and teamwork activities",
+        "Advice on the right level, without early specialisation"
+      ],
+      "excluded": [
+        "Coaching or academy fees, which are paid directly to the coach or academy",
+        "Competitive or elite training programmes",
+        "Transport or venue costs"
+      ],
+      "how": [
+        "Tell us your child's interest and age",
+        "Book an introductory session",
+        "We connect you with a suitable coach"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "AAP: Organised sports for children (2019)",
+          "url": "https://www.aap.org/en/news-room/news-releases/aap/2019/aap-encourages-organized-sports-for-the-fun-of-it/"
+        },
+        {
+          "title": "Johns Hopkins Medicine: Youth sport specialisation",
+          "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/youth-sport-specialization"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will my child have to commit?",
+          "a": "No. Try an introductory session first. Coaching fees are only paid to the coach or academy you choose."
+        },
+        {
+          "q": "Is this a competitive programme?",
+          "a": "No. It is an introduction to movement and teamwork. Any move to competitive training is a separate decision."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "Swimming from about age 4. Badminton and football from 5. Basketball from 6 (one provider's minimums)"
+    },
+    {
+      "slug": "arts",
+      "title": "Arts & creativity",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "arts",
+      "short": "Drawing, painting, music, dance and crafts, so children can try creative paths before they choose one.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Try-before-you-commit introductory sessions",
+        "Connection to instructors in art, music, dance or craft",
+        "Guidance on the right level and format for your child"
+      ],
+      "excluded": [
+        "Instruments, art supplies or equipment purchases",
+        "Graded exams or competitions",
+        "Instructor fees, which are paid directly"
+      ],
+      "how": [
+        "Share what your child enjoys creatively",
+        "Book a trial session",
+        "We connect you with a suitable instructor"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        },
+        {
+          "title": "Head Start: Playful learning environments for infants and toddlers",
+          "url": "https://headstart.gov/publication/playful-fun-learning-environments-infants-toddlers"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you run the classes yourselves?",
+          "a": "We connect you with instructors and mentors. The teaching is done by them."
+        },
+        {
+          "q": "Will my child be pushed into one art form?",
+          "a": "Never. We offer exposure, so your child can explore at their own pace."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "From about age 2, depending on the activity"
+    },
+    {
+      "slug": "skills",
+      "title": "Skills & hobby classes",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby"
+      ],
+      "photo": "skills",
+      "short": "Taster sessions in science, coding, music and speaking, then a match with the right class, coach or mentor.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Hands-on taster sessions, such as simple experiments, coding games or public-speaking games",
+        "Matching to a class, coach or mentor by interest and age",
+        "Progress check-ins with parents",
+        "No pressure to commit, and support to keep it fun and balanced"
+      ],
+      "excluded": [
+        "Teaching by Little Heaven. We connect you with providers who teach.",
+        "Fees for classes, coaches or mentors, which are paid directly",
+        "Professional certification or equipment purchases",
+        "Choosing a child's path or specialisation for them"
+      ],
+      "how": [
+        "Pick the area your child is curious about",
+        "Attend a taster session",
+        "We suggest matched classes or mentors, and you decide whether to continue"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "Johns Hopkins Medicine: Youth sport specialisation",
+          "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/youth-sport-specialization"
+        },
+        {
+          "title": "AAP: Organised sports for children (2019)",
+          "url": "https://www.aap.org/en/news-room/news-releases/aap/2019/aap-encourages-organized-sports-for-the-fun-of-it/"
+        },
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do the tasters need any equipment?",
+          "a": "Basic materials are provided at the taster. Anything bigger is discussed first."
+        },
+        {
+          "q": "How do you choose a coach or class?",
+          "a": "We match by interest, age and location, and your child's comfort. The final choice is yours."
+        },
+        {
+          "q": "Will you push my child to specialise?",
+          "a": "Never. Early specialisation is not recommended, so we aim for exposure and enjoyment."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "ages": "From about age 3, depending on the activity"
+    },
+    {
+      "slug": "postnatal-movement",
+      "title": "Postnatal movement & pelvic floor",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-movement",
+      "short": "Light, safe movement and pelvic-floor work for your recovery, started only with your doctor's clearance.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Pelvic floor and breathing exercises",
+        "Core coordination and gentle strengthening",
+        "Advice on tummy separation (diastasis recti) and posture",
+        "A progression plan as your recovery moves on"
+      ],
+      "excluded": [
+        "High-intensity workouts before your doctor's clearance (often after the postnatal check)",
+        "Treatment of pelvic floor disorders or pain. A women's health physiotherapist handles those.",
+        "Weight-loss programmes"
+      ],
+      "how": [
+        "Share your delivery type and check-up notes",
+        "An assessment of your recovery",
+        "A session plan with a progression"
+      ],
+      "safetyNote": "Stop and talk to your doctor if you have pain, heavy bleeding, leaking or dizziness.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        },
+        {
+          "title": "Better Health Channel: Postnatal exercise",
+          "url": "https://betterhealth.vic.gov.au/health/healthyliving/postnatal-exercise"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When can I start exercising?",
+          "a": "Start gentle pelvic-floor and breathing work early, as your doctor advises. Higher-intensity exercise waits for clearance."
+        },
+        {
+          "q": "Is this physiotherapy?",
+          "a": "No. If you have pain or a pelvic floor problem, see a women's health physiotherapist."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "nutrition",
+      "title": "Nutrition consultation",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "mom",
+        "baby",
+        "baby-and-mom"
+      ],
+      "photo": "nutrition",
+      "short": "Diet guidance for mom's recovery and breastfeeding, and for baby's feeding stage, in one consultation.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "A one-to-one consultation with a nutrition expert, online or at home",
+        "Diet for mom's recovery and breastfeeding",
+        "Feeding-stage guidance for baby, including when to start solids (around 6 months, per WHO)",
+        "Written meal ideas"
+      ],
+      "excluded": [
+        "Prescribed medicines or supplements. See your doctor.",
+        "Treatment of diabetes or other medical conditions. Diet guidance works alongside your doctor's plan.",
+        "Ongoing meal delivery or cooking"
+      ],
+      "how": [
+        "Book and pay the consultation",
+        "Share your feeding stage, diet and health history",
+        "Receive a written plan with a follow-up"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "WHO: Complementary feeding guideline",
+          "url": "https://www.who.int/publications/i/item/9789240081864"
+        },
+        {
+          "title": "WHO: Infant and young child feeding",
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this a dietitian?",
+          "a": "The consultation gives nutrition guidance. For medical diet needs, your doctor or a registered dietitian should lead."
+        },
+        {
+          "q": "When should I start solids for baby?",
+          "a": "WHO advises exclusive breastfeeding for about six months, then complementary foods alongside breastfeeding. Ask us for a plan that suits your baby."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "online-consult",
+      "title": "Online paediatric & gynaecologist consultations",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby",
+        "mom",
+        "baby-and-mom"
+      ],
+      "photo": "online-consult",
+      "short": "Video consultations with a paediatrician for your baby, or a gynaecologist for you, from home.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "A video consultation with a paediatrician (for baby) or a gynaecologist (for mom)",
+        "Advice on common concerns",
+        "Prescriptions where the doctor judges it appropriate",
+        "Follow-up advice within the consultation"
+      ],
+      "excluded": [
+        "Emergencies. Call 112 or go to the nearest emergency room.",
+        "Physical examinations, procedures, tests or scans",
+        "Second opinions on hospital treatment"
+      ],
+      "how": [
+        "Choose a paediatrician or gynaecologist",
+        "Book and pay",
+        "Join the video consultation, then receive notes"
+      ],
+      "safetyNote": "For a baby who is breathing with difficulty, unresponsive, blue or very unwell, call 112 now.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        },
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can a video call replace a hospital visit?",
+          "a": "Not for an emergency or a physical examination. It is good for advice and follow-up."
+        },
+        {
+          "q": "Is one consultation enough?",
+          "a": "It depends on the concern. The doctor will tell you if you need another visit."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "parent-circles",
+      "title": "Parent circles & meetups",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "mom",
+        "baby-and-mom"
+      ],
+      "photo": "parent-circles",
+      "short": "Regular gatherings where parents share, learn and make friends, for new and experienced parents alike.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Regular in-person or online meetups for parents",
+        "Peer support and sharing of experiences",
+        "A relaxed, welcoming space for new and experienced parents"
+      ],
+      "excluded": [
+        "Counselling or therapy (see emotional wellbeing support)",
+        "Babysitting during meetups",
+        "Medical advice from other parents"
+      ],
+      "how": [
+        "Pick a circle or meetup",
+        "Join in person or online",
+        "Get updates on upcoming meetups"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "WHO: Maternal mental health",
+          "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I have to speak in every meetup?",
+          "a": "No. You can just listen."
+        },
+        {
+          "q": "Are these meetups free?",
+          "a": "Many are. Check each circle for its current fees."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "expert-talks",
+      "title": "Expert talks & Q&As",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby",
+        "mom",
+        "baby-and-mom"
+      ],
+      "photo": "expert-talks",
+      "short": "Sessions with doctors, specialists and educators on the questions parents ask most.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Live talks by doctors, specialists and educators",
+        "Open Q&A on common parenting questions",
+        "General information for all families"
+      ],
+      "excluded": [
+        "Individual medical advice. Book a consultation for that.",
+        "Diagnosis of your child in an open session",
+        "Sponsored product promotion"
+      ],
+      "how": [
+        "See the upcoming talks",
+        "Register your place",
+        "Join live and ask your questions"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I ask a personal question?",
+          "a": "Yes, in the Q&A. For a detailed personal concern, book a consultation."
+        },
+        {
+          "q": "Will talks be recorded?",
+          "a": "Where possible we'll share a recording. Please check each talk."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "family-support",
+      "title": "Family assistance",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "family-support",
+      "short": "A friendly team to help with questions, referrals and day-to-day family needs.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Help with questions about our services",
+        "Referrals to trusted providers",
+        "Support over WhatsApp"
+      ],
+      "excluded": [
+        "Emergency response. Call 112 in an emergency.",
+        "Paying bills or running errands",
+        "Legal or financial advice"
+      ],
+      "how": [
+        "Message us on WhatsApp",
+        "Tell us what you need",
+        "We reply or refer you to the right provider"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this free?",
+          "a": "Asking us a question is free. Services you choose are priced separately."
+        },
+        {
+          "q": "How quickly will you reply?",
+          "a": "Our team replies on WhatsApp during working hours."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "family-days",
+      "title": "Family outings & activities",
+      "kind": "service",
+      "status": "available",
+      "enabled": false,
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "family-days",
+      "short": "Curated outings and activities the whole family can enjoy together, hosted by our team.",
+      "price": "Pricing on enquiry",
+      "included": [
+        "Curated outings for parents and children",
+        "Hosting by our team",
+        "Age-appropriate, stroller-friendly venues where possible"
+      ],
+      "excluded": [
+        "Entry tickets, food and travel, which families pay directly",
+        "Supervised childcare during an outing",
+        "Outings in unsafe or unsuitable weather"
+      ],
+      "how": [
+        "Pick an outing",
+        "Book your place",
+        "Meet the host and enjoy the day together"
+      ],
+      "safetyNote": "",
+      "sources": [
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can grandparents come?",
+          "a": "Yes, most outings welcome the whole family. Check the outing details."
+        },
+        {
+          "q": "What should we bring?",
+          "a": "Water, snacks, a change of clothes and anything your baby needs. Details are shared when you book."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
     }
   ],
   "packageComparison": {

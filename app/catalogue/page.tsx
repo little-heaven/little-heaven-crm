@@ -13,9 +13,11 @@ const KINDS: [Service["kind"], string, string][] = [
 const GROUPS: [string, string][] = [["all", "All"], ["baby", "Baby Care"], ["mom", "Mom Care"], ["baby-and-mom", "Baby & Mom Care"]];
 const GROUP_LABEL: Record<string, string> = { baby: "Baby", mom: "Mom", "baby-and-mom": "Baby & Mom" };
 
-function Card({ s }: { s: Service }) {
+function Card({ s, onToggle }: { s: Service; onToggle: (s: Service) => void }) {
+  const off = s.enabled === false;
   return (
-    <Link href={`/catalogue/${s.slug}`} className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition p-4 flex flex-col gap-3">
+    <div className={`relative group bg-white rounded-xl border shadow-sm hover:shadow-md transition flex flex-col ${off ? "border-dashed border-gray-300 bg-gray-50" : "border-gray-200 hover:border-blue-300"}`}>
+    <Link href={`/catalogue/${s.slug}`} className={`p-4 pb-3 flex flex-col gap-3 flex-1 ${off ? "opacity-60" : ""}`}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-sm font-bold text-gray-900 leading-snug">{s.title}</h3>
         <span className="text-[10px] font-bold text-blue-600 opacity-0 group-hover:opacity-100 whitespace-nowrap">EDIT ›</span>
@@ -41,6 +43,11 @@ function Card({ s }: { s: Service }) {
         <p className="text-[11px] text-gray-400">{s.included.length} included</p>
       </div>
     </Link>
+    <div className="border-t border-gray-100 px-4 py-2 flex items-center justify-between">
+      <span className={`text-[11px] font-semibold ${off ? "text-gray-400" : "text-green-700"}`}>{off ? "Disabled · hidden on website" : "Enabled · live on website"}</span>
+      <button onClick={() => onToggle(s)} className={`text-[11px] font-bold px-2.5 py-1 rounded-md border ${off ? "border-blue-300 text-blue-700 hover:bg-blue-50" : "border-gray-300 text-gray-600 hover:bg-gray-100"}`}>{off ? "Enable" : "Disable"}</button>
+    </div>
+    </div>
   );
 }
 
@@ -59,6 +66,13 @@ export default function CataloguePage() {
     }).catch((e) => setError(e.message));
   };
   useEffect(load, []);
+
+  const toggle = async (s: Service) => {
+    const enabled = s.enabled === false;
+    setItems((cur) => (cur || []).map((x) => (x.slug === s.slug ? { ...x, enabled } : x)));
+    const r = await fetch(`/api/catalogue/services/${s.slug}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }) });
+    if (!r.ok) { setError("Could not change that plan. Try again."); load(); }
+  };
 
   const shown = useMemo(() => (items || []).filter((s) => (group === "all" || s.audiences.includes(group)) && s.title.toLowerCase().includes(q.toLowerCase())), [items, group, q]);
 
@@ -87,7 +101,7 @@ export default function CataloguePage() {
             {GROUPS.map(([v, l]) => <button key={v} onClick={() => setGroup(v)} className={`text-xs font-semibold px-3 py-1.5 rounded-md ${group === v ? "bg-white shadow text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>{l}</button>)}
           </div>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name…" className="flex-1 min-w-[180px] border border-gray-200 rounded-lg px-3 py-2 text-sm" />
-          {items && <p className="text-xs text-gray-400">{shown.length} of {items.length}</p>}
+          {items && <p className="text-xs text-gray-400">{shown.length} of {items.length} · {items.filter((x) => x.enabled === false).length} disabled</p>}
         </div>
 
         {!items && !error && (
@@ -105,7 +119,7 @@ export default function CataloguePage() {
                 <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wide">{label}</h2>
                 <span className="text-xs text-gray-400">{list.length} · {hint}</span>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">{list.map((s) => <Card key={s.slug} s={s} />)}</div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">{list.map((s) => <Card key={s.slug} s={s} onToggle={toggle} />)}</div>
             </section>
           );
         })}

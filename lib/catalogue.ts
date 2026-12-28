@@ -3,7 +3,7 @@ import { store } from "./store";
 
 export type Plan = { label: string; price: string; amount: number };
 export type Service = {
-  slug: string; title: string; kind: "package" | "service" | "expert" | "soon"; status: string; audiences: string[];
+  slug: string; title: string; kind: "package" | "service" | "expert" | "soon"; status: string; enabled?: boolean; audiences: string[];
   short: string; duration?: string; booking?: string; price?: string; priceAmount?: number; priceUnit?: string; priceFrom?: boolean; priceNote?: string;
   plans?: Plan[]; included: string[]; excluded: string[]; metaTitle?: string; metaDescription?: string;
   [k: string]: unknown;
@@ -49,6 +49,7 @@ export function normalizeService(input: Record<string, unknown>, existing?: Serv
     ...(existing || {}),
     slug, title, kind, audiences,
     status: isSoon ? "soon" : "available",
+    enabled: input.enabled === undefined ? existing?.enabled ?? true : input.enabled !== false,
     short: String(input.short ?? "").trim(),
     included: lines(input.included),
     excluded: lines(input.excluded),
