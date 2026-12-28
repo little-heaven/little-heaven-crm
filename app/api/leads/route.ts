@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
-import { store } from "@/lib/store";
+import { store, dbError } from "@/lib/store";
 import { parseLead, type Lead } from "@/lib/leads";
 
 export async function GET() {
-  const leads = ((await store.list("leads")) as unknown as Lead[]).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return NextResponse.json({ leads });
+  try {
+    const leads = ((await store.list("leads")) as unknown as Lead[]).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    return NextResponse.json({ leads });
+  } catch (e) {
+    return NextResponse.json({ error: dbError(e) }, { status: 503 });
+  }
 }
 
 export async function POST(req: Request) {

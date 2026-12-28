@@ -91,11 +91,12 @@ function Row({ l, onChange }: { l: Lead; onChange: () => void }) {
 export default function LeadsPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const [adding, setAdding] = useState(false);
 
-  const load = async () => { const r = await fetch("/api/leads"); if (r.ok) setLeads((await r.json()).leads); setLoading(false); };
+  const load = async () => { const r = await fetch("/api/leads"); const d = await r.json().catch(() => ({})); if (r.ok) { setLeads(d.leads); setError(""); } else setError(d.error || "Could not load leads"); setLoading(false); };
   useEffect(() => { load(); }, []);
 
   const shown = useMemo(() => leads.filter((l) => (status === "all" || l.status === status) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [leads, search, status]);
@@ -111,6 +112,7 @@ export default function LeadsPage() {
           <div><h1 className="text-2xl font-bold text-gray-900">Leads</h1><p className="text-sm text-gray-500 mt-0.5">Enquiries from the website booking form, and leads you add yourself</p></div>
           <button onClick={load} className="text-xs font-bold text-gray-600 border border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-100">↻ Refresh</button>
         </div>
+        {error && <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-5 text-sm text-red-700"><b className="text-red-800">Leads could not be loaded.</b> {error}</div>}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
           <StatCard label="Total leads" value={leads.length} sub="all time" color="text-blue-600" />
           <StatCard label="Today" value={leads.filter((l) => new Date(l.createdAt).toDateString() === today).length} sub="new enquiries" color="text-indigo-600" />

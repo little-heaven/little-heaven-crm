@@ -6,7 +6,8 @@ import { MongoClient } from "mongodb";
 type Doc = { id: string; [k: string]: unknown };
 
 let client: Promise<MongoClient> | null = null;
-const mongo = () => (client ??= new MongoClient(process.env.MONGODB_URI as string).connect());
+const mongo = () => (client ??= new MongoClient(process.env.MONGODB_URI as string, { serverSelectionTimeoutMS: 8000, connectTimeoutMS: 8000 }).connect());
+export const dbError = (e: unknown) => { client = null; return `Cannot reach the database (${(e as Error).message.split("\n")[0]}). In MongoDB Atlas > Network Access, allow 0.0.0.0/0 and check MONGODB_URI.`; };
 const useMongo = () => !!process.env.MONGODB_URI;
 
 const file = (name: string) => path.join(process.cwd(), ".data", `${name}.json`);
