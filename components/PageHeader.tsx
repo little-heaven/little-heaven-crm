@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { href: "/", label: "Leads", icon: "📋", exact: true },
   { href: "/catalogue", label: "Plans & Services", icon: "🏷️", exact: false },
+  { href: "/settings", label: "Custom fields", icon: "⚙️", exact: false },
 ];
 
 export default function PageHeader({ action }: { action?: React.ReactNode }) {

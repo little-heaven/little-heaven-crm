@@ -3,22 +3,26 @@ import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { StatCard, STATUS_STYLE, inputCls, Field } from "@/components/ui";
 import { STATUSES, type Lead } from "@/lib/leads";
+import CustomFieldInputs, { useFieldDefs } from "@/components/CustomFields";
+import type { FieldDef, FieldValues } from "@/lib/fields";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
 function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const [f, setF] = useState({ name: "", phone: "", city: "Bengaluru", plan: "", need: "" });
+  const defs = useFieldDefs("lead");
+  const [custom, setCustom] = useState<FieldValues>({});
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   async function save(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
-    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, custom }) });
     if (r.ok) { onDone(); return; }
     setErr((await r.json().catch(() => ({}))).error || "Could not save"); setBusy(false);
   }
   return (
     <div className="fixed inset-0 bg-black/40 z-[60] flex items-center justify-center p-4" onClick={onClose}>
-      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
+      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-4">
         <h2 className="text-lg font-bold text-gray-900">Add a lead</h2>
         <Field label="Name"><input className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required autoFocus /></Field>
         <Field label="Mobile"><input className={inputCls} inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} required /></Field>
@@ -27,6 +31,7 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
           <Field label="Plan"><input className={inputCls} value={f.plan} onChange={(e) => setF({ ...f, plan: e.target.value })} /></Field>
         </div>
         <Field label="What they need"><textarea className={inputCls} rows={3} value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} /></Field>
+        <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
         {err && <p className="text-sm text-red-600">{err}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className="text-xs font-bold text-gray-600 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-100">Cancel</button>
@@ -37,8 +42,10 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
   );
 }
 
-function Row({ l, onChange }: { l: Lead; onChange: () => void }) {
+function Row({ l, defs, onChange }: { l: Lead; defs: FieldDef[]; onChange: () => void }) {
   const [open, setOpen] = useState(false);
+  const [cv, setCv] = useState<FieldValues>((l.custom as FieldValues) || {});
+  const [cvErr, setCvErr] = useState("");
   const [note, setNote] = useState("");
   const patch = async (body: object) => { await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); onChange(); };
   const first = l.name.split(" ")[0];
@@ -66,6 +73,14 @@ function Row({ l, onChange }: { l: Lead; onChange: () => void }) {
                 <p><span className="font-semibold text-gray-600">Needs:</span> {l.need || "—"}</p>
                 {l.mode && <p><span className="font-semibold text-gray-600">Booking type:</span> {l.mode}</p>}
                 {l.startDate && <p><span className="font-semibold text-gray-600">Start date:</span> {l.startDate}</p>}
+                {defs.length > 0 && (
+                  <div className="bg-white rounded-lg border border-blue-100 p-3 mt-2">
+                    <p className="font-semibold text-gray-600 mb-2">Details</p>
+                    <CustomFieldInputs defs={defs} values={cv} onChange={setCv} />
+                    {cvErr && <p className="text-xs text-red-600 mt-2">{cvErr}</p>}
+                    <button onClick={async () => { setCvErr(""); const r = await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ custom: cv }) }); if (r.ok) onChange(); else setCvErr((await r.json().catch(() => ({}))).error || "Could not save"); }} className="mt-3 text-xs font-bold text-white bg-[#2B70E4] px-3 py-1.5 rounded-lg">Save details</button>
+                  </div>
+                )}
                 <div className="flex gap-2 pt-2">
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="text-xs bg-green-600 text-white px-3 py-1 rounded-lg font-semibold hover:bg-green-700">💬 WhatsApp</a>
                   <a href={`tel:+91${l.phone}`} className="text-xs bg-blue-600 text-white px-3 py-1 rounded-lg font-semibold hover:bg-blue-700">📞 Call</a>
@@ -96,6 +111,8 @@ export default function LeadsPage() {
   const [status, setStatus] = useState("all");
   const [adding, setAdding] = useState(false);
   const [month, setMonth] = useState("all");
+  const defs = useFieldDefs("lead");
+  const [cf, setCf] = useState<Record<string, string>>({});
 
   const load = async () => { const r = await fetch("/api/leads"); const d = await r.json().catch(() => ({})); if (r.ok) { setLeads(d.leads); setError(""); } else setError(d.error || "Could not load leads"); setLoading(false); };
   useEffect(() => { load(); }, []);
@@ -110,7 +127,7 @@ export default function LeadsPage() {
   const inMonth = useMemo(() => leads.filter((l) => month === "all" || key(new Date(l.createdAt)) === (month === "this" ? thisKey : month === "last" ? lastKey : month)), [leads, month, thisKey, lastKey]);
   const monthCount = (k: string) => leads.filter((l) => key(new Date(l.createdAt)) === k).length;
 
-  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status]);
+  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && Object.entries(cf).every(([k, v]) => !v || (l.custom as FieldValues | undefined)?.[k] === v) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status, cf]);
   const today = new Date().toDateString();
   const count = (st: string) => inMonth.filter((l) => l.status === st).length;
   const periodLabel = month === "all" ? "all time" : month === "this" ? label(thisKey) : month === "last" ? label(lastKey) : label(month);
@@ -148,13 +165,19 @@ export default function LeadsPage() {
             <option value="all">All statuses</option>
             {STATUSES.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
           </select>
+          {defs.filter((d) => d.type === "dropdown").map((d) => (
+            <select key={d.key} value={cf[d.key] || ""} onChange={(e) => setCf({ ...cf, [d.key]: e.target.value })} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+              <option value="">{d.label}: all</option>
+              {d.options?.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select>
+          ))}
         </div>
         {loading ? <div className="bg-white rounded-xl border border-gray-200 p-16 text-center text-sm text-gray-500">Loading…</div>
           : shown.length === 0 ? <div className="bg-white rounded-xl border border-gray-200 p-16 text-center"><p className="text-4xl mb-3">🔍</p><p className="font-semibold text-gray-700">No leads found</p><p className="text-sm text-gray-400 mt-1">New enquiries from the website appear here.</p></div>
           : (
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left">
               <thead><tr className="bg-gray-50 border-b border-gray-200">{["Lead", "Mobile", "Plan", "Source", "Status", "Received", ""].map((h) => <th key={h} className="px-4 py-2.5 text-xs font-bold text-gray-500 uppercase tracking-wide whitespace-nowrap">{h}</th>)}</tr></thead>
-              <tbody>{shown.map((l) => <Row key={l.id} l={l} onChange={load} />)}</tbody>
+              <tbody>{shown.map((l) => <Row key={l.id} l={l} defs={defs} onChange={load} />)}</tbody>
             </table></div></div>
           )}
       </main>

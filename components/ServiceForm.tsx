@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import CustomFieldInputs, { useFieldDefs } from "./CustomFields";
+import type { FieldValues } from "@/lib/fields";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import PageHeader from "./PageHeader";
@@ -33,6 +35,8 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
     included: (existing?.included ?? []).join("\n"), excluded: (existing?.excluded ?? []).join("\n"),
     metaTitle: existing?.metaTitle ?? "", metaDescription: existing?.metaDescription ?? "",
   });
+  const defs = useFieldDefs("plan");
+  const [custom, setCustom] = useState<FieldValues>((existing?.custom as FieldValues) || {});
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const set = (k: string, v: unknown) => setF((p) => ({ ...p, [k]: v }));
   const hasPlans = f.plans.length > 0;
@@ -44,7 +48,7 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
-    const r = await fetch(existing ? `/api/catalogue/services/${existing.slug}` : "/api/catalogue/services", { method: existing ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+    const r = await fetch(existing ? `/api/catalogue/services/${existing.slug}` : "/api/catalogue/services", { method: existing ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, custom }) });
     if (r.ok) { router.push("/catalogue"); router.refresh(); return; }
     setErr((await r.json().catch(() => ({}))).error || "Could not save"); setBusy(false);
   }
@@ -99,6 +103,12 @@ export default function ServiceForm({ existing }: { existing?: Service }) {
                 </div>
               </div>
             </Card>
+
+            {defs.length > 0 && (
+              <Card title="Extra details" hint="Your own fields, set up under Custom fields. Not shown on the website.">
+                <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
+              </Card>
+            )}
 
             <details className="bg-white rounded-xl border border-gray-200 shadow-sm group">
               <summary className="px-5 py-4 cursor-pointer list-none flex items-center justify-between">
