@@ -2,21 +2,21 @@
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import { StatCard, STATUS_STYLE, inputCls, Field, Select } from "@/components/ui";
-import { STATUSES, type Lead } from "@/lib/leads";
+import { STATUSES, BLR_AREAS, type Lead } from "@/lib/leads";
 import CustomFieldInputs, { ManageFields, useFieldDefs } from "@/components/CustomFields";
 import type { FieldDef, FieldValues } from "@/lib/fieldTypes";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
 function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const [f, setF] = useState({ name: "", phone: "", city: "Bengaluru", plan: "", need: "" });
+  const [f, setF] = useState({ name: "", phone: "", city: "Bengaluru", area: "", areaOther: "", plan: "", need: "" });
   const defs = useFieldDefs("lead");
   const [custom, setCustom] = useState<FieldValues>({});
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   async function save(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
-    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, custom }) });
+    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, area: f.area === "other" ? f.areaOther : f.area, custom }) });
     if (r.ok) { onDone(); return; }
     setErr((await r.json().catch(() => ({}))).error || "Could not save"); setBusy(false);
   }
@@ -28,6 +28,16 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
         <Field label="Mobile"><input className={inputCls} inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} required /></Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="City"><input className={inputCls} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>
+          <Field label="Area">
+            <select className={inputCls} value={f.area} onChange={(e) => setF({ ...f, area: e.target.value })}>
+              <option value="">Choose area</option>
+              {BLR_AREAS.map((n) => <option key={n} value={n}>{n}</option>)}
+              <option value="other">Other (type it)</option>
+            </select>
+          </Field>
+        </div>
+        {f.area === "other" && <Field label="Area not listed"><input className={inputCls} value={f.areaOther} onChange={(e) => setF({ ...f, areaOther: e.target.value })} placeholder="Type the area or locality" /></Field>}
+        <div className="grid grid-cols-2 gap-3">
           <Field label="Plan"><input className={inputCls} value={f.plan} onChange={(e) => setF({ ...f, plan: e.target.value })} /></Field>
         </div>
         <Field label="What they need"><textarea className={inputCls} rows={3} value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} /></Field>
@@ -65,7 +75,7 @@ function ListItem({ l, active, onPick }: { l: Lead; active: boolean; onPick: () 
         <span className="ml-auto text-[11px] text-gray-400 whitespace-nowrap">{ago(l.createdAt)}</span>
       </div>
       <p className="text-xs text-gray-500 mt-0.5 truncate pl-4">{l.plan || "General enquiry"}</p>
-      <p className="text-[11px] text-gray-400 mt-0.5 truncate pl-4">{l.phone}{l.city ? ` · ${l.city}` : ""}{v?.source ? ` · via ${v.source}` : ""}</p>
+      <p className="text-[11px] text-gray-400 mt-0.5 truncate pl-4">{l.phone}{l.area ? ` · ${l.area}` : l.city ? ` · ${l.city}` : ""}{v?.source ? ` · via ${v.source}` : ""}</p>
     </button>
   );
 }
@@ -91,7 +101,7 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-bold text-gray-900 truncate">{l.name}</h2>
-            <p className="text-sm text-gray-500 mt-0.5">{l.phone}{l.city ? ` · ${l.city}` : ""} · received {fmt(l.createdAt)}</p>
+            <p className="text-sm text-gray-500 mt-0.5">{l.phone}{l.area ? ` · ${l.area}` : ""}{l.city ? ` · ${l.city}` : ""} · received {fmt(l.createdAt)}</p>
           </div>
           <Select value={l.status} onChange={(e) => patch({ status: e.target.value })} className={`!text-xs !font-bold uppercase !rounded-full ${STATUS_STYLE[l.status]}`}>
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -112,6 +122,7 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
             {l.mode && <Info label="Care group">{l.mode}</Info>}
             {l.startDate && <Info label="Wants to start">{prettyDate(l.startDate)}</Info>}
             <Info label="Form">{l.source}</Info>
+            <Info label="Area">{l.area || "—"}</Info>
             <Info label="City">{l.city || "—"}</Info>
             <Info label="Last updated">{fmt(l.updatedAt)}</Info>
           </dl>
@@ -199,7 +210,7 @@ export default function LeadsPage() {
   const inMonth = useMemo(() => leads.filter((l) => month === "all" || key(new Date(l.createdAt)) === (month === "this" ? thisKey : month === "last" ? lastKey : month)), [leads, month, thisKey, lastKey]);
   const monthCount = (k: string) => leads.filter((l) => key(new Date(l.createdAt)) === k).length;
 
-  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && Object.entries(cf).every(([k, v]) => !v || (l.custom as FieldValues | undefined)?.[k] === v) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status, cf]);
+  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && Object.entries(cf).every(([k, v]) => !v || (l.custom as FieldValues | undefined)?.[k] === v) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city} ${l.area || ""}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status, cf]);
   useEffect(() => { if (!sel && shown.length && typeof window !== "undefined" && window.innerWidth >= 1024) setSel(shown[0].id); }, [shown, sel]);
   const selected = shown.find((l) => l.id === sel) || null;
   const today = new Date().toDateString();
