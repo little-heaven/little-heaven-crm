@@ -66,7 +66,7 @@ function Row({ l, defs, onChange }: { l: Lead; defs: FieldDef[]; onChange: () =>
         <td className="px-4 py-3"><div className="flex items-center gap-3"><span className={`w-2 h-2 rounded-full flex-none ${DOT[l.status]}`} /><div><p className="text-sm font-semibold text-gray-900">{l.name}</p><p className="text-xs text-gray-400">{l.city || "—"}</p></div></div></td>
         <td className="px-4 py-3 text-sm text-gray-700 whitespace-nowrap">{l.phone}</td>
         <td className="px-4 py-3 text-sm text-gray-700">{l.plan || "—"}</td>
-        <td className="px-4 py-3 text-xs text-gray-500">{l.source}</td>
+        <td className="px-4 py-3 text-xs text-gray-500">{l.source}{(l.visit as { source?: string } | undefined)?.source && <span className="block text-[11px] text-blue-700 font-semibold">via {(l.visit as { source?: string }).source}</span>}</td>
         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
           <Select value={l.status} onChange={(e) => patch({ status: e.target.value })} className={`!text-xs !font-bold uppercase !rounded-full ${STATUS_STYLE[l.status]}`}>
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -87,6 +87,8 @@ function Row({ l, defs, onChange }: { l: Lead; defs: FieldDef[]; onChange: () =>
                     {l.mode && <Info label="Care group">{l.mode}</Info>}
                     {l.startDate && <Info label="Wants to start">{prettyDate(l.startDate)}</Info>}
                     <Info label="Source">{l.source}</Info>
+                    {(l.visit as { source?: string } | undefined)?.source && <Info label="Came from">{(l.visit as { source: string; channel: string }).source} · {(l.visit as { channel: string }).channel}</Info>}
+                    {(l.visit as { landing?: string } | undefined)?.landing && <Info label="First page">{(l.visit as { landing: string }).landing}</Info>}
                     <Info label="Received">{fmt(l.createdAt)}</Info>
                   </dl>
                   {l.need && (
