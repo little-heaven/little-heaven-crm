@@ -95,13 +95,25 @@ export default function LeadsPage() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const [adding, setAdding] = useState(false);
+  const [month, setMonth] = useState("all");
 
   const load = async () => { const r = await fetch("/api/leads"); const d = await r.json().catch(() => ({})); if (r.ok) { setLeads(d.leads); setError(""); } else setError(d.error || "Could not load leads"); setLoading(false); };
   useEffect(() => { load(); }, []);
 
-  const shown = useMemo(() => leads.filter((l) => (status === "all" || l.status === status) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [leads, search, status]);
+  // Month options are built from today's date, so "This month" and "Last month" roll over by themselves.
+  const key = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const label = (k: string) => new Date(`${k}-01T00:00:00`).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+  const nowD = new Date();
+  const thisKey = key(nowD);
+  const lastKey = key(new Date(nowD.getFullYear(), nowD.getMonth() - 1, 1));
+  const olderKeys = useMemo(() => Array.from(new Set(leads.map((l) => key(new Date(l.createdAt))))).filter((k) => k !== thisKey && k !== lastKey).sort().reverse(), [leads, thisKey, lastKey]);
+  const inMonth = useMemo(() => leads.filter((l) => month === "all" || key(new Date(l.createdAt)) === (month === "this" ? thisKey : month === "last" ? lastKey : month)), [leads, month, thisKey, lastKey]);
+  const monthCount = (k: string) => leads.filter((l) => key(new Date(l.createdAt)) === k).length;
+
+  const shown = useMemo(() => inMonth.filter((l) => (status === "all" || l.status === status) && (!search || `${l.name} ${l.phone} ${l.plan} ${l.city}`.toLowerCase().includes(search.toLowerCase()))), [inMonth, search, status]);
   const today = new Date().toDateString();
-  const count = (s: string) => leads.filter((l) => l.status === s).length;
+  const count = (st: string) => inMonth.filter((l) => l.status === st).length;
+  const periodLabel = month === "all" ? "all time" : month === "this" ? label(thisKey) : month === "last" ? label(lastKey) : label(month);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -114,12 +126,23 @@ export default function LeadsPage() {
         </div>
         {error && <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-5 text-sm text-red-700"><b className="text-red-800">Leads could not be loaded.</b> {error}</div>}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <StatCard label="Total leads" value={leads.length} sub="all time" color="text-blue-600" />
-          <StatCard label="Today" value={leads.filter((l) => new Date(l.createdAt).toDateString() === today).length} sub="new enquiries" color="text-indigo-600" />
-          <StatCard label="New" value={count("new")} sub="not contacted yet" color="text-orange-500" />
-          <StatCard label="Booked" value={count("booked")} sub="converted" color="text-emerald-600" />
+          <StatCard label="Total leads" value={inMonth.length} sub={periodLabel} color="text-blue-600" />
+          <StatCard label="Today" value={leads.filter((l) => new Date(l.createdAt).toDateString() === today).length} sub="new enquiries today" color="text-indigo-600" />
+          <StatCard label="New" value={count("new")} sub={`not contacted · ${periodLabel}`} color="text-orange-500" />
+          <StatCard label="Booked" value={count("booked")} sub={`converted · ${periodLabel}`} color="text-emerald-600" />
         </div>
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 mb-4 flex flex-wrap gap-3 items-center">
+          <div className="flex gap-1 bg-gray-100 p-1 rounded-lg flex-wrap">
+            {([["all", "All time", leads.length], ["this", `This month`, monthCount(thisKey)], ["last", `Last month`, monthCount(lastKey)]] as [string, string, number][]).map(([v, l, n]) => (
+              <button key={v} onClick={() => setMonth(v)} title={v === "this" ? label(thisKey) : v === "last" ? label(lastKey) : undefined} className={`text-xs font-semibold px-3 py-1.5 rounded-md ${month === v ? "bg-white shadow text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>{l} <span className="text-gray-400 font-normal">{n}</span></button>
+            ))}
+          </div>
+          {olderKeys.length > 0 && (
+            <select value={olderKeys.includes(month) ? month : ""} onChange={(e) => e.target.value && setMonth(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+              <option value="">Earlier months…</option>
+              {olderKeys.map((k) => <option key={k} value={k}>{label(k)} ({monthCount(k)})</option>)}
+            </select>
+          )}
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, phone, plan…" className={`${inputCls} flex-1 min-w-[200px] !w-auto`} />
           <select value={status} onChange={(e) => setStatus(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
             <option value="all">All statuses</option>
