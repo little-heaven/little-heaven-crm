@@ -1,0 +1,74 @@
+import seed from "@/seed/services.json";
+import { store } from "./store";
+
+export type Plan = { label: string; price: string; amount: number };
+export type Service = {
+  slug: string; title: string; kind: "package" | "service" | "expert" | "soon"; status: string; audiences: string[];
+  short: string; duration?: string; booking?: string; price?: string; priceAmount?: number; priceUnit?: string; priceFrom?: boolean; priceNote?: string;
+  plans?: Plan[]; included: string[]; excluded: string[]; metaTitle?: string; metaDescription?: string;
+  [k: string]: unknown;
+};
+export type Catalogue = { id: "main"; _about?: unknown; packageComparison?: unknown; services: Service[] };
+
+export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+export async function getCatalogue(): Promise<Catalogue> {
+  const doc = (await store.get("catalogue", "main")) as unknown as Catalogue | null;
+  if (doc) return doc;
+  const s = seed as unknown as { _about?: unknown; packageComparison?: unknown; services: Service[] };
+  const fresh: Catalogue = { id: "main", _about: s._about, packageComparison: s.packageComparison, services: s.services };
+  await store.put("catalogue", fresh as never);
+  return fresh;
+}
+export const saveCatalogue = (c: Catalogue) => store.put("catalogue", c as never);
+
+export const slugify = (t: string) => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const lines = (v: unknown) => (Array.isArray(v) ? v : String(v ?? "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
+const num = (v: unknown) => { const n = Number(String(v ?? "").replace(/[^\d.]/g, "")); return Number.isFinite(n) && n > 0 ? Math.round(n) : undefined; };
+
+// Turn form input into a service record. Display strings (price, plan prices) are always derived from the amounts.
+export function normalizeService(input: Record<string, unknown>, existing?: Service): { service?: Service; error?: string } {
+  const title = String(input.title ?? "").trim();
+  if (title.length < 3) return { error: "Name is required" };
+  const kind = String(input.kind || existing?.kind || "service") as Service["kind"];
+  if (!["package", "service", "expert", "soon"].includes(kind)) return { error: "Invalid type" };
+  const slug = existing?.slug || slugify(String(input.slug || title));
+  if (!slug) return { error: "Invalid name" };
+  const audiences = lines(input.audiences);
+  if (!audiences.length) return { error: "Pick at least one care group" };
+
+  const plans: Plan[] = (Array.isArray(input.plans) ? (input.plans as Record<string, unknown>[]) : [])
+    .map((p) => ({ label: String(p.label ?? "").trim(), amount: num(p.amount) }))
+    .filter((p): p is { label: string; amount: number } => !!p.label && !!p.amount)
+    .map((p) => ({ label: p.label, amount: p.amount, price: inr(p.amount) }));
+
+  const amount = plans.length ? plans[0].amount : num(input.priceAmount);
+  const isSoon = kind === "soon" || input.status === "soon";
+  const priceFrom = plans.length > 0 || !!input.priceFrom;
+  const out: Service = {
+    ...(existing || {}),
+    slug, title, kind, audiences,
+    status: isSoon ? "soon" : "available",
+    short: String(input.short ?? "").trim(),
+    included: lines(input.included),
+    excluded: lines(input.excluded),
+    booking: String(input.booking ?? "").trim() || undefined,
+    duration: String(input.duration ?? "").trim() || undefined,
+    priceUnit: String(input.priceUnit ?? "").trim() || undefined,
+    priceNote: String(input.priceNote ?? "").trim() || undefined,
+    metaTitle: String(input.metaTitle ?? "").trim() || undefined,
+    metaDescription: String(input.metaDescription ?? "").trim() || undefined,
+    plans: plans.length ? plans : undefined,
+    priceAmount: amount,
+    priceFrom: amount ? priceFrom : undefined,
+    price: amount ? `${priceFrom ? "From " : ""}${inr(amount)}` : isSoon ? "Coming soon" : "Pricing on enquiry",
+  };
+  if (!out.short) return { error: "Add a one-line description" };
+  if (!existing) { // sensible defaults so a new page renders fully
+    out.how ??= ["Tell us your needs on a quick call or WhatsApp", "We confirm the time and the specialist or caregiver", "The care starts, with a care coordinator a message away"];
+    out.sources ??= []; out.faqs ??= []; out.compare ??= [];
+    out.safetyNote ??= "";
+  }
+  for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
+  return { service: out };
+}

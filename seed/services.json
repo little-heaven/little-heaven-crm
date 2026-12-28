@@ -1,0 +1,2285 @@
+{
+  "_about": "Single source of truth for every Little Heaven service. Edit this file to change the website. kind: package | service | expert | soon. compare: tick (true) or cross (false) per row, for Little Heaven and a typical hospital or clinic programme. Only list things Little Heaven actually provides. Packages list `coversAddons`: add-ons already included in that package, which are hidden from the add-on lists when the package is chosen. `canBeAdded`: things we do not include as standard but can add through a custom plan. Shown under the included / not included cards.",
+  "services": [
+    {
+      "slug": "baby-massage",
+      "title": "Baby Massage",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-massage",
+      "short": "Gentle infant massage, with simple techniques you can keep up at home.",
+      "booking": "Per session",
+      "price": "₹399",
+      "included": [
+        "Demonstration of gentle massage strokes suited to your baby's age",
+        "Guidance on when and how long to massage",
+        "Notes or a short video to practise at home",
+        "A follow-up check on what is working"
+      ],
+      "excluded": [
+        "Diagnosing reflux, colic or any medical condition. Please see your paediatrician for these.",
+        "Massage while your baby is unwell, feverish, has a skin infection or rash, or soon after vaccinations or surgery, unless your doctor agrees"
+      ],
+      "how": [
+        "Share your baby's age and any concerns",
+        "First visit at home: massage demonstration",
+        "Practise together, then follow-up visits if you need them"
+      ],
+      "safetyNote": "Stop if your baby seems distressed, and check with your paediatrician about any health concern.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        },
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What age can my baby start massage?",
+          "a": "Most providers start from birth, but check with your paediatrician first, especially for a premature baby or after a procedure."
+        },
+        {
+          "q": "Does massage help my baby sleep?",
+          "a": "It can make a bedtime routine feel calmer. It is not a treatment for sleep problems. If sleep is a worry, talk to your paediatrician or book Night Nanny Support."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 399,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "baby-hydrotherapy",
+      "title": "Baby Hydrotherapy",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-hydrotherapy",
+      "short": "Gentle, guided warm-water sessions that support relaxation, sleep and early movement, after safety checks.",
+      "ages": "Start only with your paediatrician's go-ahead",
+      "booking": "Per session",
+      "price": "₹1,499",
+      "included": [
+        "A warm-water session led by a trained practitioner",
+        "Gentle movement and massage in the water",
+        "A check that your baby is well before the session",
+        "Water kept clean and at a comfortable temperature",
+        "After-session care tips for you to follow"
+      ],
+      "excluded": [
+        "Medical treatment or therapy for any condition",
+        "Sessions for babies with a health concern, recent illness, an open wound or an unhealed cord stump, unless the paediatrician approves",
+        "Sessions for babies younger than 6 weeks (our proposed minimum, pending paediatric review)",
+        "Unsupervised bathing in a pool or tub. A baby is never left alone in water."
+      ],
+      "how": [
+        "Get your paediatrician's go-ahead",
+        "Assessment with our practitioner",
+        "Guided session, at home where equipment allows, or at a partner centre",
+        "A short plan for the days after"
+      ],
+      "safetyNote": "Water safety comes first. Never leave a baby alone in water, even for a moment.",
+      "sources": [
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        },
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is baby hydrotherapy safe?",
+          "a": "Sessions are guided by trained practitioners and paced to your baby. Check with your paediatrician before booking, especially for a young or unwell baby."
+        },
+        {
+          "q": "Can I book it on its own?",
+          "a": "Yes. It can be booked on its own, or added to a care package."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min slot",
+      "priceAmount": 1499,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "postnatal-massage",
+      "title": "Postnatal Massage",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-massage",
+      "short": "Hands-on postnatal massage at home, to ease tension and support recovery after delivery.",
+      "booking": "Per session",
+      "price": "₹849",
+      "included": [
+        "Postnatal massage by a trained therapist at home",
+        "Gentle techniques paced to your recovery",
+        "Advice on rest, posture and positioning",
+        "Option to add it to a care package"
+      ],
+      "excluded": [
+        "Medical treatment or wound care. Caesarean and perineal wounds need your doctor's check first.",
+        "Massage without your doctor's clearance after complications such as high blood pressure, blood clots or infection",
+        "Treatment of any medical condition. See your doctor."
+      ],
+      "how": [
+        "Share your delivery type and your doctor's clearance",
+        "Therapist assessment and consent",
+        "A session at home, timed to your needs",
+        "Follow-up if you need it"
+      ],
+      "safetyNote": "Get your doctor's clearance before massage, especially after a caesarean or if you have a medical condition.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When can I start postnatal massage?",
+          "a": "Ask your doctor first. Timing depends on how you delivered and how you're recovering."
+        },
+        {
+          "q": "Can I book it on its own?",
+          "a": "Yes. It can be booked alone, or added to a care package."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "60 min",
+      "priceAmount": 849,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "breastfeeding",
+      "title": "Breastfeeding & Lactation Support",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "breastfeeding",
+      "short": "One-to-one help with latch, positioning, milk supply and painful feeding, at home or online.",
+      "booking": "Per consultation",
+      "price": "₹1,299",
+      "included": [
+        "Latch and positioning assessment",
+        "Help with milk supply concerns",
+        "Guidance on painful feeding and nipple care",
+        "Pumping and bottle tips, if needed",
+        "Written tips and a follow-up"
+      ],
+      "excluded": [
+        "Diagnosis or treatment of infections such as mastitis. See your doctor.",
+        "Prescribing medicines or supplements",
+        "Medical concerns about your baby's weight or health. A paediatrician handles those."
+      ],
+      "how": [
+        "Book a home or online session",
+        "Share your feeding history and any medicines you take",
+        "Agree a plan and a follow-up"
+      ],
+      "safetyNote": "Seek medical care at once for fever, a red painful breast, or a baby who is not feeding well or losing weight.",
+      "sources": [
+        {
+          "title": "WHO: Infant and young child feeding",
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you give medical advice?",
+          "a": "Our support is practical feeding guidance. For infection, pain or medical concerns, see your doctor."
+        },
+        {
+          "q": "Do you help with pumping?",
+          "a": "Yes, with tips on pumping and bottle feeding, if that is part of your plan."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45 min",
+      "priceAmount": 1299,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "postnatal-emotional",
+      "title": "Postnatal Emotional Wellbeing",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-emotional",
+      "short": "Confidential check-ins and support for the emotional side of new parenthood. Being confirmed before launch.",
+      "booking": "Per consultation",
+      "price": "₹1,099",
+      "included": [
+        "A confidential one-to-one check-in with a qualified counsellor (proposed)",
+        "A referral to a psychiatrist or doctor when needed (proposed)",
+        "Peer support circles, where available (proposed)"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112, or contact Tele-MANAS on 14416.",
+        "Diagnosis or medication",
+        "Replacing your doctor's care"
+      ],
+      "how": [
+        "Register your interest with us",
+        "We confirm the service and the counsellors",
+        "You're contacted when it launches"
+      ],
+      "safetyNote": "If you have thoughts of harming yourself or your baby, get help now: call 112 or go to the nearest hospital.",
+      "sources": [
+        {
+          "title": "WHO: Maternal mental health",
+          "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this available now?",
+          "a": "Not yet. It's coming soon. Register your interest with us on WhatsApp."
+        },
+        {
+          "q": "Can it replace my doctor?",
+          "a": "No. It supports your wellbeing alongside your doctor's care."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45-60 min",
+      "priceAmount": 1099,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "parent-baby-workshops",
+      "title": "Parent & Baby Workshops",
+      "kind": "soon",
+      "status": "soon",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "parent-baby-workshops",
+      "short": "Hands-on sessions led by experts on the questions parents ask most: newborn care, first aid, feeding and play.",
+      "price": "Coming soon",
+      "included": [
+        "Hands-on sessions led by experts",
+        "Topics such as newborn care, baby first aid, feeding and play",
+        "Small groups where questions are welcome",
+        "Take-home notes"
+      ],
+      "excluded": [
+        "Medical training or certification",
+        "Supervised childcare during the session. Parents attend with the baby.",
+        "Travel to the venue"
+      ],
+      "how": [
+        "Pick a workshop topic and date",
+        "Book your place",
+        "Attend with your baby and receive take-home notes"
+      ],
+      "sources": [
+        {
+          "title": "CDC: Developmental milestones",
+          "url": "https://www.cdc.gov/ncbddd/actearly/milestones/"
+        },
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I need experience?",
+          "a": "No. The workshops are for first-time and experienced parents alike."
+        },
+        {
+          "q": "Does this replace a first aid course?",
+          "a": "It is an introduction. A certified first aid course is a fuller training."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "milestones",
+      "title": "Milestone Celebrations",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "milestones",
+      "short": "Help planning and hosting the little milestones that matter, simply and without stress.",
+      "booking": "Per event",
+      "price": "₹3,299",
+      "included": [
+        "Planning help for first-month, six-month and first-year milestones",
+        "Simple venue and décor ideas",
+        "Referrals to trusted vendors such as caterers and photographers"
+      ],
+      "excluded": [
+        "Paying vendors on your behalf",
+        "Large-scale event management",
+        "Gift products (see Mom & Baby Essentials when it launches)"
+      ],
+      "how": [
+        "Tell us the milestone and the guest list",
+        "We propose a simple plan and vendors",
+        "We help you on the day"
+      ],
+      "sources": [
+        {
+          "title": "CDC: Developmental milestones",
+          "url": "https://www.cdc.gov/ncbddd/actearly/milestones/"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you plan a party at home?",
+          "a": "Yes. Home celebrations are simple to arrange and we can help."
+        },
+        {
+          "q": "Who pays for vendors?",
+          "a": "You pay them directly. We help you choose and coordinate."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "Custom duration",
+      "priceAmount": 3299,
+      "priceUnit": "per event",
+      "priceNote": "Basic setup price"
+    },
+    {
+      "slug": "essentials",
+      "title": "Mom & Baby Essentials",
+      "kind": "soon",
+      "status": "soon",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "essentials",
+      "short": "A carefully selected range of trusted products for mothers and babies. Coming soon.",
+      "price": "Coming soon",
+      "included": [
+        "A curated range of trusted products (planned)",
+        "Clear information on what each product is for (planned)"
+      ],
+      "excluded": [
+        "Medical devices or medicines",
+        "Products that are not yet selected or launched"
+      ],
+      "how": [
+        "Register your interest on WhatsApp",
+        "We notify you when the range launches"
+      ],
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When will it launch?",
+          "a": "It's coming soon. Message us and we'll let you know as soon as it's ready."
+        },
+        {
+          "q": "Will every product be medically checked?",
+          "a": "We aim to select products carefully. Always check the label and speak to your doctor about your baby's needs."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ]
+    },
+    {
+      "slug": "newborn-infant-care",
+      "title": "Newborn & Infant Care",
+      "kind": "package",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "nanny-care",
+      "short": "Hourly care for your newborn or infant by a trained caregiver, in blocks of 2, 4 or 8 hours.",
+      "ages": "Birth to under 1 year",
+      "duration": "2, 4 or 8 hours",
+      "price": "From ₹549",
+      "included": [
+        "Newborn care assistance",
+        "Baby massage",
+        "Baby bathing",
+        "Feeding assistance and burping",
+        "Diaper changing and hygiene care",
+        "Baby skin care",
+        "Sleep routine assistance",
+        "Sensory development activities"
+      ],
+      "coversAddons": [
+        "baby-massage",
+        "baby-bathing-hygiene",
+        "baby-massage-bathing-combo",
+        "sensory-development-activities"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Cooking, housekeeping or care for other children"
+      ],
+      "canBeAdded": [
+        "Overnight care, through a custom plan. Night Nanny Support can also be booked alongside."
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified, trained caregiver to your family",
+        "Start the care, with a care coordinator a message away"
+      ],
+      "safetyNote": "Always follow safe sleep guidance: baby on the back, on a firm flat surface, with nothing loose in the cot.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        },
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long is a booking?",
+          "a": "You choose a 2, 4 or 8 hour block."
+        },
+        {
+          "q": "Are the caregivers verified?",
+          "a": "Yes. Every caregiver is ID and background verified, and trained in newborn care, hygiene and safety."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "plans": [
+        {
+          "label": "2 hours",
+          "price": "₹549",
+          "amount": 549
+        },
+        {
+          "label": "4 hours",
+          "price": "₹1,049",
+          "amount": 1049
+        },
+        {
+          "label": "8 hours",
+          "price": "₹1,599",
+          "amount": 1599
+        }
+      ],
+      "priceAmount": 549,
+      "priceUnit": "per visit",
+      "priceFrom": true
+    },
+    {
+      "slug": "toddler-childcare",
+      "title": "Toddler & Childcare",
+      "kind": "package",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "toddler-programmes",
+      "short": "Full-day care with a dedicated caregiver, with play, learning and a steady daily routine.",
+      "ages": "1 to 5 years",
+      "duration": "8, 10 or 24 hours",
+      "price": "From ₹1,399",
+      "included": [
+        "Dedicated caregiver",
+        "Feeding assistance",
+        "Personal hygiene care",
+        "Supervised play",
+        "Sensory and cognitive development",
+        "Arts and creative activities",
+        "Speech and communication activities",
+        "Nap and daily routine management"
+      ],
+      "coversAddons": [
+        "sensory-development-activities"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Tuition, coaching or school-run transport",
+        "Cooking for the family or housekeeping"
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified, trained caregiver to your family",
+        "Start the care, with a care coordinator a message away"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        },
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What hours can I book?",
+          "a": "Full-day care of 8, 10 or 24 hours."
+        },
+        {
+          "q": "Will my child have a regular caregiver?",
+          "a": "Yes. A dedicated caregiver follows your child's routine."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "plans": [
+        {
+          "label": "8 hours",
+          "price": "₹1,399",
+          "amount": 1399
+        },
+        {
+          "label": "10 hours",
+          "price": "₹1,499",
+          "amount": 1499
+        },
+        {
+          "label": "24 hours",
+          "price": "₹2,899",
+          "amount": 2899
+        }
+      ],
+      "priceAmount": 1399,
+      "priceUnit": "per day",
+      "priceFrom": true
+    },
+    {
+      "slug": "postnatal-mother-care",
+      "title": "Postnatal Mother Care",
+      "kind": "package",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-massage",
+      "short": "A complete recovery package for you: massage, gentle fitness, feeding support, nutrition and emotional wellbeing.",
+      "duration": "Single session, 15 or 30 sessions",
+      "price": "From ₹949",
+      "included": [
+        "Postpartum recovery support",
+        "Postnatal massage",
+        "Postnatal yoga and fitness",
+        "Relaxation and breathing exercises",
+        "Breastfeeding and lactation support",
+        "Maternal nutrition guidance",
+        "Mental wellness, mood swing support and stress management",
+        "Mom bath assistance"
+      ],
+      "coversAddons": [
+        "postnatal-massage",
+        "postnatal-yoga-fitness",
+        "breastfeeding",
+        "maternal-nutrition",
+        "postnatal-emotional"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Prescribing medicines or supplements",
+        "Emergency care. In an emergency call 112."
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "safetyNote": "Get your doctor's clearance before massage or exercise, especially after a caesarean.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        },
+        {
+          "title": "Better Health Channel: Postnatal exercise",
+          "url": "https://betterhealth.vic.gov.au/health/healthyliving/postnatal-exercise"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How many sessions can I book?",
+          "a": "A single session, or a package of 15 or 30 sessions."
+        },
+        {
+          "q": "When can I start?",
+          "a": "Once your doctor says it is safe, which depends on how you delivered and how you are recovering."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "plans": [
+        {
+          "label": "Single session",
+          "price": "₹949",
+          "amount": 949
+        },
+        {
+          "label": "15 sessions",
+          "price": "₹10,499",
+          "amount": 10499
+        },
+        {
+          "label": "30 sessions",
+          "price": "₹18,499",
+          "amount": 18499
+        }
+      ],
+      "priceAmount": 949,
+      "priceUnit": "per session",
+      "priceNote": "60-90 min per session. Prices for 15 and 30 sessions are package totals.",
+      "priceFrom": true
+    },
+    {
+      "slug": "baby-and-mom-care",
+      "title": "Baby and Mom Care",
+      "kind": "package",
+      "status": "available",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "family-support",
+      "short": "Care for newborn and mother together, for the first weeks at home.",
+      "duration": "15 or 30 days",
+      "price": "From ₹14,499",
+      "included": [
+        "Newborn and infant care",
+        "Baby massage and bathing",
+        "Feeding and hygiene assistance",
+        "Postpartum recovery support",
+        "Postnatal mother massage",
+        "Breastfeeding support"
+      ],
+      "coversAddons": [
+        "baby-massage",
+        "baby-bathing-hygiene",
+        "baby-massage-bathing-combo",
+        "postnatal-massage",
+        "mother-baby-massage-combo",
+        "breastfeeding"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Cooking, housekeeping or care for other children",
+        "Emergency care. In an emergency call 112."
+      ],
+      "canBeAdded": [
+        "Overnight caregiver support during the 15 or 30 days, through a custom plan."
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified, trained caregiver to your family",
+        "Start the care, with a care coordinator a message away"
+      ],
+      "safetyNote": "Always follow safe sleep guidance for your baby, and check with your doctor before starting massage after birth.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        },
+        {
+          "title": "WHO: Infant and young child feeding",
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long is the package?",
+          "a": "You can choose 15 or 30 days."
+        },
+        {
+          "q": "Can I customise it?",
+          "a": "For a plan built around you, see Personalised Mother & Baby Care."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "plans": [
+        {
+          "label": "15 days",
+          "price": "₹14,499",
+          "amount": 14499
+        },
+        {
+          "label": "30 days",
+          "price": "₹23,499",
+          "amount": 23499
+        }
+      ],
+      "priceAmount": 14499,
+      "priceUnit": "for 15 days",
+      "priceNote": "Package totals. Pricing assumes a 2-hour daily visit.",
+      "priceFrom": true
+    },
+    {
+      "slug": "personalised-mother-baby-care",
+      "title": "Personalised Mother & Baby Care",
+      "kind": "package",
+      "status": "available",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "parent-baby-workshops",
+      "short": "A care plan built around your family, with flexible hours and a dedicated care coordinator.",
+      "duration": "Customised duration",
+      "price": "From ₹1,099",
+      "included": [
+        "Baby massage, bathing and skin care",
+        "Feeding assistance, diaper changing and sleep routine support",
+        "Postnatal massage and postpartum recovery support",
+        "Postnatal yoga, fitness and breathing exercises",
+        "Breastfeeding support, maternal nutrition and emotional wellbeing guidance",
+        "Sensory and developmental activities for your baby",
+        "Expert consultations as you select: paediatrician, gynaecologist, lactation, nutrition or physiotherapy",
+        "Flexible caregiver hours, from 2-hour visits",
+        "A dedicated care coordinator"
+      ],
+      "coversAddons": [
+        "baby-massage",
+        "baby-bathing-hygiene",
+        "baby-massage-bathing-combo",
+        "sensory-development-activities",
+        "postnatal-massage",
+        "postnatal-yoga-fitness",
+        "breastfeeding",
+        "maternal-nutrition",
+        "postnatal-emotional",
+        "additional-caregiver-hours"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Services you have not selected in your plan",
+        "Emergency care. In an emergency call 112."
+      ],
+      "how": [
+        "Tell us what you need and for how long",
+        "Your care coordinator builds a plan and shares it with you",
+        "Care starts, and we adjust as your needs change"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long can the plan run?",
+          "a": "As long as you need. The duration is set when we build your plan."
+        },
+        {
+          "q": "Can I include expert consultations?",
+          "a": "Yes. Choose the experts you want and we schedule them within your plan."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "priceAmount": 1099,
+      "priceUnit": "per 2-hour visit",
+      "priceNote": "Built around your family. Quote shared on enquiry.",
+      "priceFrom": true
+    },
+    {
+      "slug": "baby-bathing-hygiene",
+      "title": "Baby Bathing & Hygiene Care",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-hydrotherapy",
+      "short": "A trained caregiver bathes your baby and handles everyday hygiene, with tips you can reuse.",
+      "booking": "Per session",
+      "price": "₹399",
+      "included": [
+        "A gentle bath suited to your baby's age",
+        "Cord, skin and nappy-area care",
+        "Dressing and a clean-up of the bath area",
+        "Simple hygiene tips for between visits"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Treating rashes or skin conditions",
+        "Laundry or housekeeping"
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "safetyNote": "Never leave a baby alone in or near water, even for a moment.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 399,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "baby-massage-bathing-combo",
+      "title": "Baby Massage & Bathing Combo",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-massage",
+      "short": "A gentle massage followed by a warm bath, in one visit.",
+      "booking": "Per session",
+      "price": "₹749",
+      "included": [
+        "Massage with strokes suited to your baby's age",
+        "A warm bath straight after",
+        "Dressing and skin care",
+        "Notes so you can repeat it at home"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Massage when your baby is unwell, feverish or has a skin infection, unless your doctor agrees"
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "safetyNote": "Stop if your baby seems distressed, and check with your paediatrician about any health concern.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "60 min",
+      "priceAmount": 749,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "hourly-babysitting",
+      "title": "Hourly Babysitting",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "nanny-care",
+      "short": "A trained, verified caregiver for the hours you need, whether you are working, resting or out.",
+      "booking": "Per hour",
+      "price": "₹279",
+      "included": [
+        "A verified and trained caregiver",
+        "Feeding, nappy changes and settling",
+        "Supervised, age-suitable play",
+        "A short handover note after each booking"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Housekeeping, cooking or care for other children unless agreed"
+      ],
+      "canBeAdded": [
+        "Overnight care, through a custom plan. Night Nanny Support can also be booked alongside."
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified, trained caregiver to your family",
+        "Start the care, with a care coordinator a message away"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Guidelines on physical activity, sedentary behaviour and sleep for children under 5",
+          "url": "https://www.who.int/publications/i/item/guidelines-on-physical-activity-sedentary-behaviour-and-sleep-for-children-under-5-years-of-age"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "60 min",
+      "priceAmount": 279,
+      "priceUnit": "per hour"
+    },
+    {
+      "slug": "sensory-development-activities",
+      "title": "Sensory Development Activities",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "cognitive-play",
+      "short": "Play sessions with textures, sounds, colours and movement that suit your baby's age.",
+      "booking": "Per session",
+      "price": "₹599",
+      "included": [
+        "Age-suited sensory play led by a trained caregiver",
+        "Simple activities for you to repeat at home",
+        "Gentle observation notes on what your baby enjoys"
+      ],
+      "excluded": [
+        "Developmental assessment or therapy. Speak to your paediatrician if you have a concern.",
+        "Toys and materials to keep"
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "sources": [
+        {
+          "title": "UNICEF: Early stimulation and learning",
+          "url": "https://www.unicef.org/zimbabwe/stories/development-young-child-stimulation-and-early-learning-make-world-difference"
+        },
+        {
+          "title": "CDC: Developmental milestones",
+          "url": "https://www.cdc.gov/ncbddd/actearly/milestones/"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45 min",
+      "priceAmount": 599,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "night-nanny-support",
+      "title": "Night Nanny Support",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby"
+      ],
+      "photo": "baby-sleep-consult",
+      "short": "A trained night nanny handles feeds, nappies and settling, so you can sleep.",
+      "booking": "Per night",
+      "price": "₹1,599",
+      "included": [
+        "Overnight care at your home",
+        "Night feeds, burping and nappy changes",
+        "Settling your baby back to sleep",
+        "A morning handover note"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Housekeeping or care for other children",
+        "Breastfeeding on your behalf. We bring your baby to you for feeds."
+      ],
+      "how": [
+        "Tell us your needs on a quick call or WhatsApp",
+        "We match a verified, trained caregiver to your family",
+        "Start the care, with a care coordinator a message away"
+      ],
+      "safetyNote": "Always follow safe sleep guidance: baby on the back, on a firm flat surface, with nothing loose in the cot.",
+      "sources": [
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "8-10 hr, as agreed",
+      "priceAmount": 1599,
+      "priceUnit": "per night"
+    },
+    {
+      "slug": "postnatal-yoga-fitness",
+      "title": "Postnatal Yoga & Fitness",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-movement",
+      "short": "Gentle yoga, breathing and strength work to rebuild your body after birth.",
+      "booking": "Per session",
+      "price": "₹999",
+      "included": [
+        "A session planned around how you delivered and how you feel",
+        "Breathing, posture and core-safe movement",
+        "Light strength and stretching",
+        "A short routine to repeat at home"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "High-intensity training before your doctor clears you",
+        "Equipment to keep"
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "safetyNote": "Get your doctor's clearance first, especially after a caesarean. Stop if you feel pain, dizziness or heavy bleeding.",
+      "sources": [
+        {
+          "title": "Better Health Channel: Postnatal exercise",
+          "url": "https://betterhealth.vic.gov.au/health/healthyliving/postnatal-exercise"
+        },
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "60 min",
+      "priceAmount": 999,
+      "priceUnit": "per session"
+    },
+    {
+      "slug": "postpartum-physiotherapy",
+      "title": "Postpartum Physiotherapy",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-movement",
+      "short": "A physiotherapist assesses your recovery and guides you on pelvic floor, back and core strength.",
+      "booking": "Per consultation",
+      "price": "₹999",
+      "included": [
+        "An assessment of your recovery",
+        "Pelvic floor and core guidance",
+        "Help with back, posture or pain after birth",
+        "A home exercise plan"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Surgery, medicines or scans",
+        "Emergency care. In an emergency call 112."
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "safetyNote": "Seek medical care for heavy bleeding, fever, severe pain or leaking that does not improve.",
+      "sources": [
+        {
+          "title": "Better Health Channel: Postnatal exercise",
+          "url": "https://betterhealth.vic.gov.au/health/healthyliving/postnatal-exercise"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45 min",
+      "priceAmount": 999,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "mother-baby-massage-combo",
+      "title": "Mother & Baby Massage Combo",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "postnatal-massage",
+      "short": "Postnatal massage for you and a gentle massage for your baby, in one home visit.",
+      "booking": "Per visit",
+      "price": "₹1,099",
+      "included": [
+        "Postnatal massage for mom",
+        "Gentle massage for baby",
+        "Guidance on repeating the strokes at home"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Massage when either of you is unwell, or without your doctor's clearance after a caesarean"
+      ],
+      "how": [
+        "Share a few details on WhatsApp or the form",
+        "We confirm the time and the specialist",
+        "The session happens at home or online, as agreed"
+      ],
+      "safetyNote": "Get your doctor's clearance first, especially after a caesarean. Stop if your baby seems distressed.",
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        },
+        {
+          "title": "AAP: A parent's guide to safe sleep",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "90 min",
+      "priceAmount": 1099,
+      "priceUnit": "per visit"
+    },
+    {
+      "slug": "additional-caregiver-hours",
+      "title": "Additional Caregiver Hours",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "baby-and-mom"
+      ],
+      "photo": "family-support",
+      "short": "Extra caregiver hours on top of any care package, whenever you need more help.",
+      "booking": "Per hour",
+      "price": "₹249",
+      "included": [
+        "A verified, trained caregiver for the extra hours",
+        "Baby care and support for mom, as your plan needs",
+        "Booked on top of an existing care package"
+      ],
+      "excluded": [
+        "Medical diagnosis or treatment. Please see your doctor for any health concern.",
+        "Housekeeping or care for other children unless agreed"
+      ],
+      "canBeAdded": [
+        "Overnight hours, through a custom plan."
+      ],
+      "how": [
+        "Tell us the extra hours you need",
+        "We confirm a caregiver, ideally the one already caring for you",
+        "The extra hours are added to your plan"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "60 min",
+      "priceAmount": 249,
+      "priceUnit": "per hour"
+    },
+    {
+      "slug": "maternal-nutrition",
+      "title": "Maternal Nutrition Consultation",
+      "kind": "service",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "nutrition",
+      "short": "Diet guidance for your recovery and breastfeeding, in a one-to-one consultation.",
+      "booking": "Per consultation",
+      "price": "₹899",
+      "included": [
+        "A one-to-one consultation with a nutrition expert, online or at home",
+        "Diet for your recovery and breastfeeding",
+        "Written meal ideas and a follow-up"
+      ],
+      "excluded": [
+        "Prescribed medicines or supplements. See your doctor.",
+        "Treatment of diabetes or other medical conditions. Diet guidance works alongside your doctor's plan.",
+        "Ongoing meal delivery or cooking"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Infant and young child feeding",
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"
+        },
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is this a dietitian?",
+          "a": "The consultation gives nutrition guidance. For medical diet needs, your doctor or a registered dietitian should lead."
+        }
+      ],
+      "compare": [
+        {
+          "feature": "Delivered at home",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "paediatrician",
+      "title": "Paediatrician",
+      "kind": "expert",
+      "status": "available",
+      "audiences": [
+        "baby",
+        "baby-and-mom"
+      ],
+      "photo": "online-consult",
+      "short": "Talk to a paediatrician about your baby's health, growth, feeding and development.",
+      "booking": "Per consultation",
+      "price": "₹899",
+      "included": [
+        "A consultation with a paediatrician",
+        "Advice on growth, feeding, sleep and development",
+        "Follow-up advice on what to watch for"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112.",
+        "Prescriptions or tests unless the expert advises them in the consultation",
+        "Replacing your own doctor's ongoing care"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Online or at home, as you prefer",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "gynaecologist",
+      "title": "Gynaecologist",
+      "kind": "expert",
+      "status": "available",
+      "audiences": [
+        "mom",
+        "baby-and-mom"
+      ],
+      "photo": "online-consult",
+      "short": "Talk to a gynaecologist about your recovery and health after birth.",
+      "booking": "Per consultation",
+      "price": "₹999",
+      "included": [
+        "A consultation with a gynaecologist",
+        "Advice on postpartum recovery and health",
+        "Guidance on when to visit a clinic"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112.",
+        "Prescriptions or tests unless the expert advises them in the consultation",
+        "Replacing your own doctor's ongoing care"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Online or at home, as you prefer",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 999,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "lactation-consultant",
+      "title": "Lactation Consultant",
+      "kind": "expert",
+      "status": "available",
+      "audiences": [
+        "mom",
+        "baby-and-mom"
+      ],
+      "photo": "breastfeeding",
+      "short": "One-to-one guidance on latch, milk supply and feeding challenges.",
+      "booking": "Per consultation",
+      "price": "₹1,299",
+      "included": [
+        "A consultation with a lactation consultant",
+        "Latch, positioning and supply guidance",
+        "Help with painful feeding and pumping"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112.",
+        "Prescriptions or tests unless the expert advises them in the consultation",
+        "Replacing your own doctor's ongoing care"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Online or at home, as you prefer",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45 min",
+      "priceAmount": 1299,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "nutritionist",
+      "title": "Mother & Child Nutritionist",
+      "kind": "expert",
+      "status": "available",
+      "audiences": [
+        "mom",
+        "baby",
+        "baby-and-mom"
+      ],
+      "photo": "nutrition",
+      "short": "Diet guidance for mom's recovery and breastfeeding, and for baby's feeding stage.",
+      "booking": "Per consultation",
+      "price": "₹899",
+      "included": [
+        "A consultation with a nutrition expert",
+        "Diet for mom's recovery and breastfeeding",
+        "Feeding-stage guidance for baby, including starting solids",
+        "Written meal ideas"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112.",
+        "Prescriptions or tests unless the expert advises them in the consultation",
+        "Replacing your own doctor's ongoing care"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Online or at home, as you prefer",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "30 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
+    },
+    {
+      "slug": "physiotherapist",
+      "title": "Physiotherapist",
+      "kind": "expert",
+      "status": "available",
+      "audiences": [
+        "mom"
+      ],
+      "photo": "postnatal-movement",
+      "short": "Expert physiotherapy guidance on pain, posture and strength after birth.",
+      "booking": "Per consultation",
+      "price": "₹899",
+      "included": [
+        "A consultation with a physiotherapist",
+        "Assessment of pain, posture and core strength",
+        "A simple exercise plan"
+      ],
+      "excluded": [
+        "Emergency care. In an emergency call 112.",
+        "Prescriptions or tests unless the expert advises them in the consultation",
+        "Replacing your own doctor's ongoing care"
+      ],
+      "how": [
+        "Send an enquiry with your concern and preferred time",
+        "We match you to the right expert and confirm the slot",
+        "Consult online or at home, then receive a short written summary"
+      ],
+      "sources": [
+        {
+          "title": "WHO: Quality care in the first weeks after childbirth (2022)",
+          "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth"
+        }
+      ],
+      "faqs": [],
+      "compare": [
+        {
+          "feature": "Online or at home, as you prefer",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Verified, trained professionals",
+          "littleHeaven": true,
+          "clinic": true
+        },
+        {
+          "feature": "Dedicated care coordinator on WhatsApp",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Easy replacement if it is not the right fit",
+          "littleHeaven": true,
+          "clinic": false
+        },
+        {
+          "feature": "Combine with packages and add-ons in one plan",
+          "littleHeaven": true,
+          "clinic": false
+        }
+      ],
+      "duration": "45 min",
+      "priceAmount": 899,
+      "priceUnit": "per consultation"
+    }
+  ],
+  "packageComparison": {
+    "_about": "Side-by-side table of core packages in a care group. Each row has one value per package, in the same order as `packages`: true = tick, false = cross, or text.",
+    "baby": {
+      "packages": [
+        "newborn-infant-care",
+        "toddler-childcare"
+      ],
+      "rows": [
+        [
+          "Duration",
+          "2, 4 or 8 hours",
+          "8, 10 or 24 hours"
+        ],
+        [
+          "Suits",
+          "Birth to under 1 year",
+          "1 to 5 years"
+        ],
+        [
+          "Feeding assistance",
+          true,
+          true
+        ],
+        [
+          "Personal hygiene care",
+          true,
+          true
+        ],
+        [
+          "Sleep or nap routine",
+          true,
+          true
+        ],
+        [
+          "Sensory development",
+          true,
+          true
+        ],
+        [
+          "Baby massage",
+          true,
+          false
+        ],
+        [
+          "Baby bathing",
+          true,
+          false
+        ],
+        [
+          "Baby skin care",
+          true,
+          false
+        ],
+        [
+          "Dedicated caregiver",
+          false,
+          true
+        ],
+        [
+          "Supervised play",
+          false,
+          true
+        ],
+        [
+          "Arts and creative activities",
+          false,
+          true
+        ],
+        [
+          "Speech and communication activities",
+          false,
+          true
+        ]
+      ]
+    },
+    "baby-and-mom": {
+      "packages": [
+        "baby-and-mom-care",
+        "personalised-mother-baby-care"
+      ],
+      "rows": [
+        [
+          "Duration",
+          "15 or 30 days",
+          "Customised"
+        ],
+        [
+          "Baby care",
+          true,
+          true
+        ],
+        [
+          "Mother care and recovery",
+          true,
+          true
+        ],
+        [
+          "Ready-made set of services",
+          true,
+          false
+        ],
+        [
+          "Fully customised plan",
+          false,
+          true
+        ],
+        [
+          "Flexible caregiver hours",
+          false,
+          true
+        ],
+        [
+          "Baby developmental activities",
+          false,
+          true
+        ],
+        [
+          "Maternal wellness sessions",
+          false,
+          true
+        ],
+        [
+          "Expert consultations as selected",
+          false,
+          true
+        ],
+        [
+          "Dedicated care coordinator",
+          false,
+          true
+        ]
+      ]
+    }
+  }
+}
