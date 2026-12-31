@@ -117,7 +117,7 @@ export default function LostPage() {
                     {isOpen && (
                       <div className="border-t border-gray-100 p-4 grid md:grid-cols-2 gap-4 text-sm">
                         <div className="space-y-1.5">
-                          {l.need && <p><span className="text-xs font-bold text-gray-400 uppercase">Needs</span><br />{l.need}</p>}
+                          {l.need && <p><span className="text-xs font-bold text-gray-400 uppercase">Services</span><br />{l.need}</p>}
                           {l.startDate && <p><span className="text-xs font-bold text-gray-400 uppercase">Wanted to start</span><br />{fmt(l.startDate)}</p>}
                         </div>
                         <div>

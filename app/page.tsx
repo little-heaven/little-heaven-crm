@@ -9,7 +9,7 @@ import type { FieldDef, FieldValues } from "@/lib/fieldTypes";
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
 function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const [f, setF] = useState({ name: "", phone: "", city: "Bengaluru", area: "", areaOther: "", plan: "", need: "" });
+  const [f, setF] = useState({ name: "", phone: "", city: "Bengaluru", area: "", areaOther: "", plan: "", need: "", age: "" });
   const defs = useFieldDefs("lead");
   const [custom, setCustom] = useState<FieldValues>({});
   const [err, setErr] = useState("");
@@ -26,8 +26,7 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
         <h2 className="text-lg font-bold text-gray-900">Add a lead</h2>
         <Field label="Name"><input className={inputCls} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required autoFocus /></Field>
         <Field label="Mobile"><input className={inputCls} inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} required /></Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="City"><input className={inputCls} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>
+        <div className="grid grid-cols-1 gap-3">
           <Field label="Area">
             <select className={inputCls} value={f.area} onChange={(e) => setF({ ...f, area: e.target.value })}>
               <option value="">Choose area</option>
@@ -40,7 +39,8 @@ function AddLead({ onClose, onDone }: { onClose: () => void; onDone: () => void 
         <div className="grid grid-cols-2 gap-3">
           <Field label="Plan"><input className={inputCls} value={f.plan} onChange={(e) => setF({ ...f, plan: e.target.value })} /></Field>
         </div>
-        <Field label="What they need"><textarea className={inputCls} rows={3} value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} /></Field>
+        <Field label="Services"><textarea className={inputCls} rows={2} value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} placeholder="e.g. Baby Massage, Night Nanny Support" /></Field>
+        <Field label="Baby / child's age (optional)"><input className={inputCls} value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} placeholder="e.g. 3 months" /></Field>
         <div className="flex items-center justify-between"><span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Extra details</span><ManageFields entity="lead" label={defs.length ? "Manage fields" : "+ Add a field"} /></div>
         <CustomFieldInputs defs={defs} values={custom} onChange={setCustom} />
         {err && <p className="text-sm text-red-600">{err}</p>}
@@ -88,7 +88,7 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
   const patch = async (body: object) => { await fetch(`/api/leads/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); onChange(); };
   const first = l.name.split(" ")[0];
   const wa = `https://wa.me/91${l.phone}?text=${encodeURIComponent(`Hi ${first}, this is Little Heaven. Thanks for your enquiry${l.plan ? ` about ${l.plan}` : ""}. How can we help?`)}`;
-  const addons = l.need.startsWith("Add-ons:") ? l.need.slice(8).split(",").map((x) => x.trim()).filter(Boolean) : null;
+  const addons = /^(Services|Add-ons):/i.test(l.need) ? l.need.replace(/^(Services|Add-ons):/i, "").split(",").map((x) => x.trim()).filter(Boolean) : null;
   const v = visitOf(l);
   const others = all.filter((x) => x.phone === l.phone && x.id !== l.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const card = "bg-white rounded-xl border border-gray-200 p-4";
@@ -101,7 +101,7 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-bold text-gray-900 truncate">{l.name}</h2>
-            <p className="text-sm text-gray-500 mt-0.5">{l.phone}{l.area ? ` · ${l.area}` : ""}{l.city ? ` · ${l.city}` : ""} · received {fmt(l.createdAt)}</p>
+            <p className="text-sm text-gray-500 mt-0.5">{l.phone}{l.area ? ` · ${l.area}` : ""} · received {fmt(l.createdAt)}</p>
           </div>
           <Select value={l.status} onChange={(e) => patch({ status: e.target.value })} className={`!text-xs !font-bold uppercase !rounded-full ${STATUS_STYLE[l.status]}`}>
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -122,12 +122,12 @@ function Detail({ l, all, defs, onChange, onBack, onPick }: { l: Lead; all: Lead
             {l.startDate && <Info label="Wants to start">{prettyDate(l.startDate)}</Info>}
             <Info label="Form">{l.source}</Info>
             <Info label="Area">{l.area || "—"}</Info>
-            <Info label="City">{l.city || "—"}</Info>
+            {l.age && <Info label="Baby / child's age">{l.age}</Info>}
             <Info label="Last updated">{fmt(l.updatedAt)}</Info>
           </dl>
           {l.need && (
             <div className="mt-4 pt-3 border-t border-gray-100">
-              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">{addons ? `Add-ons (${addons.length})` : "What they need"}</p>
+              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">{addons ? `Services (${addons.length})` : "Services"}</p>
               {addons ? <div className="flex flex-wrap gap-1.5">{addons.map((a) => <span key={a} className="text-xs font-medium bg-blue-50 text-blue-800 rounded-full px-2.5 py-1">{a}</span>)}</div> : <p className="text-sm text-gray-800 whitespace-pre-line">{l.need}</p>}
             </div>
           )}
@@ -264,7 +264,7 @@ export default function LeadsPage() {
                   <Select value={typ} onChange={(e) => setTyp(e.target.value)}>
                     <option value="all">All types</option>
                     {TYPES.map((t) => <option key={t} value={t}>{t === "Package" ? "Care packages" : t}</option>)}
-                    <option value="With add-ons">Has add-ons</option>
+                    <option value="With add-ons">Has services selected</option>
                   </Select>
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">{shown.length} lead{shown.length === 1 ? "" : "s"}</p>
                 </div>

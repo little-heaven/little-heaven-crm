@@ -11,17 +11,18 @@ export const typeOf = (l: { plan?: string; mode?: string }) => {
   if (!p || (GROUPS as readonly string[]).includes(p) || /general enquiry/i.test(p)) return "General enquiry";
   return "Package";
 };
-export const hasAddons = (l: { need?: string }) => /Add-ons:/i.test(l.need || "");
+// Chosen services are saved as "Services: a, b" (older leads used "Add-ons: a, b").
+export const hasAddons = (l: { need?: string }) => /^(Services|Add-ons):/i.test(l.need || "");
 export const STATUSES = ["new", "contacted", "qualified", "booked", "lost"] as const;
 export type Status = (typeof STATUSES)[number];
 
 export type Lead = {
-  id: string; name: string; phone: string; city: string; area?: string; plan: string; mode: string; need: string; startDate: string;
+  id: string; name: string; phone: string; city: string; area?: string; plan: string; mode: string; need: string; startDate: string; age?: string;
   source: string; status: Status; notes: { at: string; text: string }[]; createdAt: string; updatedAt: string;
   [k: string]: unknown;
 };
 
-export type LeadInput = { name: string; phone: string; city: string; area: string; plan: string; mode: string; need: string; startDate: string; source: string };
+export type LeadInput = { name: string; phone: string; city: string; area: string; plan: string; mode: string; need: string; startDate: string; age: string; source: string };
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 
 // Indian mobile: strip +91 / 0, then 10 digits starting 6-9.
@@ -37,5 +38,5 @@ export function parseLead(body: Record<string, unknown>, source: string): { lead
   if (!/^[\p{L}][\p{L} .'-]{1,}$/u.test(name)) return { error: "Enter a valid name" };
   const phone = cleanPhone(body.phone);
   if (!phone) return { error: "Enter a valid 10-digit mobile number" };
-  return { lead: { name, phone, city: clip(body.city, 60), area: clip(body.area, 60), plan: clip(body.plan, 120), mode: clip(body.mode, 30), need: clip(body.need, 600), startDate: clip(body.startDate, 20), source: clip(body.source, 60) || source } };
+  return { lead: { name, phone, city: clip(body.city, 60), area: clip(body.area, 60), plan: clip(body.plan, 120), mode: clip(body.mode, 30), need: clip(body.need, 600), startDate: clip(body.startDate, 20), age: clip(body.age, 40), source: clip(body.source, 60) || source } };
 }
